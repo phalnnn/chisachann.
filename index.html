@@ -215,7 +215,6 @@
                   0 0 12px rgba(255, 255, 255, 0.25);
     }
 
-    /* Viền Neon Gradient chuyển động, rỗng ruột bên trong để không che ảnh nền */
     .donate-neon-wrapper::before {
       content: "";
       position: absolute;
@@ -243,18 +242,17 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      /* Nền kính mỏng nhẹ nhìn xuyên thấu ảnh bg-profile.jpg phía sau */
-      background: rgba(10, 10, 14, 0.18);
-      backdrop-filter: blur(2px);
-      -webkit-backdrop-filter: blur(2px);
+      background: rgba(10, 10, 14, 0.25);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       border-radius: 20px;
-      padding: 22px 16px;
+      padding: 24px 16px 20px;
     }
 
     .donate-title {
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       color: #fe2c55;
       text-shadow: 0 0 10px rgba(254, 44, 85, 0.6);
       display: flex;
@@ -266,26 +264,73 @@
     .donate-desc {
       font-size: 0.88rem;
       color: #cfd3e0;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
+    }
+
+    /* === VÙNG TRANG TRÍ CHIBI & QR CODE === */
+    .qr-container-relative {
+      position: relative;
+      display: inline-block;
+      margin: 18px 0 10px;
+    }
+
+    /* Chibi Chisa ngồi ăn bánh tựa trên viền QR */
+    .chibi-sitter {
+      position: absolute;
+      top: -38px;
+      right: 4px;
+      width: 82px;
+      height: auto;
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 8px rgba(254, 44, 85, 0.45));
+      animation: floatSitter 3.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatSitter {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-5px); }
+    }
+
+    /* Chibi Chisa cầm kéo đứng gác ở mép dưới bên trái */
+    .chibi-guard {
+      position: absolute;
+      bottom: -12px;
+      left: -12px;
+      width: 76px;
+      height: auto;
+      z-index: 6;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 10px rgba(254, 44, 85, 0.5));
+      animation: guardBreath 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes guardBreath {
+      0% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(-1.5deg); }
+      100% { transform: translateY(0) rotate(0deg); }
     }
 
     .qr-box-donate {
       background: #ffffff;
-      border-radius: 16px;
-      padding: 8px;
+      border-radius: 18px;
+      padding: 10px;
       display: inline-block;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), 0 0 16px rgba(254, 44, 85, 0.35);
+      border: 1.5px solid rgba(254, 44, 85, 0.45);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55), 
+                  0 0 20px rgba(254, 44, 85, 0.35);
+      position: relative;
     }
 
     .qr-img-donate {
-      width: 220px;
+      width: 210px;
       height: auto;
       display: block;
       border-radius: 12px;
     }
 
     .btn-download-qr {
-      margin-top: 12px;
+      margin-top: 10px;
       background: rgba(254, 44, 85, 0.15);
       border: 1px solid #fe2c55;
       color: #fff;
@@ -1094,7 +1139,7 @@
       box-shadow: none;
     }
 
-    /* === GIAO DIỆN MỚI CHO CÍU ACC (CARDS UI) === */
+    /* === GIAO DIỆN CÍU ACC === */
     .ciu-section-header {
       font-size: 1.15rem;
       font-weight: 800;
@@ -1131,7 +1176,6 @@
       min-height: 85px;
     }
 
-    /* Gradient overlay lúc bình thường */
     .ciu-card::before {
       content: "";
       position: absolute;
@@ -1167,7 +1211,6 @@
       display: none;
     }
 
-    /* Checkbox Indicator ở góc */
     .ciu-card-check-indicator {
       position: absolute;
       top: 10px;
@@ -1189,12 +1232,10 @@
       transition: all 0.2s ease;
     }
 
-    /* Hover effect chung */
     .ciu-card:hover {
       transform: translateY(-4px);
     }
 
-    /* STYLE CHO THẺ CỨU FREE (MÀU HỒNG) */
     .card-free {
       box-shadow: 0 4px 15px rgba(255, 105, 180, 0.05);
     }
@@ -1225,7 +1266,6 @@
       box-shadow: 0 0 10px #ff69b4;
     }
 
-    /* STYLE CHO THẺ TÍNH PHÍ (MÀU ĐỎ) */
     .card-paid {
       box-shadow: 0 4px 15px rgba(254, 44, 85, 0.05);
     }
@@ -1256,7 +1296,6 @@
       box-shadow: 0 0 10px #fe2c55;
     }
 
-    /* Dấu tick chung khi được chọn */
     .ciu-card:has(input:checked) .ciu-card-check-indicator i {
       color: #ffffff;
     }
@@ -1692,7 +1731,6 @@
       }
     }
 
-    /* Hiệu ứng hạt nền Canvas */
     .bg-canvas {
       position: fixed;
       top: 0;
@@ -1703,7 +1741,6 @@
       z-index: -1;
     }
 
-    /* Trái tim bay khi click */
     .click-heart-anim {
       position: fixed;
       color: #fe2c55;
@@ -1721,7 +1758,6 @@
       100% { opacity: 0; transform: translate(-50%, -150%) scale(1); }
     }
 
-    /* Hệ thống Toast Thông báo (Thay cho Alert) */
     .toast-container {
       position: fixed;
       top: 25px;
@@ -1792,13 +1828,23 @@
           <h1 class="channel-name">@phalnnn</h1>
           <p class="bio">kênh của mình <span class="custom-heart">💗</span></p>
 
+          <!-- KHUNG DONATE ĐÃ TRANG TRÍ CHIBI CHISA -->
           <div class="donate-neon-wrapper">
+            <!-- Chibi Chisa cầm kéo đứng canh gác góc dưới bên trái -->
+            <img src="chibi-right1.png" alt="Chibi Guard" class="chibi-guard" onerror="this.src='https://placehold.co/150x150/transparent/fe2c55?text=Chibi+2'">
+
             <div class="donate-box">
-              <div class="donate-title">Donate Tà Tữa <span class="custom-heart">💗</span></div>
+              <div class="donate-title">🧋 Donate Tà Tữa <span class="custom-heart">💗</span></div>
               <p class="donate-desc">Quét mã QR để ủng hộ mình ly tà tữa <span class="custom-heart">💗</span></p>
-              <div class="qr-box-donate">
-                <img id="donateQrImg" src="donate.jpg" alt="QR Donate Techcombank" class="qr-img-donate" onerror="this.src='https://img.vietqr.io/image/TCB-19074758620012-compact2.png?accountName=PHAM%20NGUYEN%20BAO%20LAN&addInfo=DONATE%20TA%20TUA'">
+              
+              <!-- Container bọc QR kèm Chibi ngồi ghế bên trên đỉnh -->
+              <div class="qr-container-relative">
+                <img src="chibi.png" alt="Chibi Sitter" class="chibi-sitter" onerror="this.src='https://placehold.co/150x150/transparent/fe2c55?text=Chibi+1'">
+                <div class="qr-box-donate">
+                  <img id="donateQrImg" src="QR_Donate_Techcombank (1).png" alt="QR Donate Techcombank" class="qr-img-donate" onerror="this.src='https://img.vietqr.io/image/TCB-19074758620012-compact2.png?accountName=PHAM%20NGUYEN%20BAO%20LAN&addInfo=DONATE%20TA%20TUA'">
+                </div>
               </div>
+
               <div>
                 <button type="button" class="btn-download-qr" onclick="downloadQRCode('donateQrImg', 'QR_Donate_Techcombank.png')">
                   <i class="fa-solid fa-download"></i> Tải ảnh mã QR
@@ -1915,7 +1961,7 @@
       <div class="card-border-wrapper">
         <div class="card" id="serviceContainer">
           <div class="banner-wrap" onclick="openImageModal()">
-            <img id="bannerImg" src="banggia.jpg" alt="Bảng giá dịch vụ" onerror="this.src='https://placehold.co/1000x560/1a1c24/ffffff?text=Vui+long+upload+anh+banggia.jpg'">
+            <img id="bannerImg" src="banggia.jpg" alt="Bảng giá dịch vụ" onerror="this.src='https://placehold.co/1000x560/1a1c24/ffffff?text=B%E1%BA%A3ng+gi%C3%A1+c%C3%A0y+thu%C3%AA'">
             <div class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Bấm để phóng to</div>
           </div>
 
@@ -2197,7 +2243,6 @@
             </label>
           </div>
 
-          <!-- Card riêng cho mục đắt nhất/đặc biệt -->
           <label class="ciu-card card-paid" style="flex-direction: row; justify-content: space-between; text-align: left; padding: 18px 24px; min-height: auto;">
             <input type="checkbox" class="ciu-content-cb paid-cb" value="Matrix 100k Điểm" data-price="100000"> 
             <div class="ciu-card-check-indicator"><i class="fa-solid fa-check"></i></div>
@@ -2875,7 +2920,6 @@
 
     /* HIỆU ỨNG THẢ TIM KHI CLICK & BACKGROUND PARTICLES */
     document.addEventListener('click', function(e) {
-      // Bỏ qua nếu click vào nút/input để tránh loạn
       if(e.target.closest('button') || e.target.closest('input') || e.target.closest('a')) return;
 
       const heart = document.createElement('i');
@@ -2894,13 +2938,13 @@
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
       particlesArray = [];
-      const numberOfParticles = Math.min(window.innerWidth / 25, 60); // Giới hạn số lượng hạt
+      const numberOfParticles = Math.min(window.innerWidth / 25, 60);
       for (let i = 0; i < numberOfParticles; i++) {
         let size = Math.random() * 2 + 0.5;
         let x = Math.random() * canvas.width;
         let y = Math.random() * canvas.height;
         let speedX = (Math.random() - 0.5) * 0.4;
-        let speedY = (Math.random() - 0.5) * 0.4 - 0.2; // Xu hướng bay lên nhẹ
+        let speedY = (Math.random() - 0.5) * 0.4 - 0.2;
         let opacity = Math.random() * 0.4 + 0.1;
         particlesArray.push({ x, y, size, speedX, speedY, opacity });
       }
@@ -2934,7 +2978,7 @@
     initParticles();
     animateParticles();
 
-    /* HỆ THỐNG TOAST & MODAL TÙY CHỈNH (THAY THẾ ALERT) */
+    /* HỆ THỐNG TOAST & MODAL */
     function showToast(message, type = 'info') {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
@@ -2970,7 +3014,6 @@
         customAlertCallback = null;
       }
     }
-
 
     /* XỬ LÝ CHỌN MAP & TÍNH TIỀN DỊCH VỤ */
     const checkboxes = document.querySelectorAll('.map-cb');
@@ -3213,7 +3256,6 @@
     });
     document.getElementById('ciuTikTok').addEventListener('input', updateCiuQR);
 
-    /* Xử lý chỉ cho phép chọn 1 mục Free */
     document.querySelectorAll('.ciu-content-cb.free-cb').forEach(cb => {
       cb.addEventListener('change', function() {
         if (this.checked) {
@@ -3252,7 +3294,6 @@
 
       const freeContents = Array.from(freeCbs).map(cb => `• ${cb.value} *(Free)*`);
 
-      // Kiểm tra xem đã upload bill chưa nếu có tính phí
       const billInput = document.getElementById('ciuBillUpload');
       let billFile = null;
       if (totalPrice > 0) {
@@ -3263,13 +3304,11 @@
         billFile = billInput.files[0];
       }
 
-      // Nút gửi đang loading (Tránh bấm 2 lần)
       const btnSubmit = document.querySelector('#viewCiuAcc .btn-submit');
       const originalText = btnSubmit.innerHTML;
       btnSubmit.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang Gửi...';
       btnSubmit.disabled = true;
 
-      // Webhook Discord URL
       const webhookUrl = "https://discord.com/api/webhooks/1559507581582712862/oS5k8eq3R6Q3q_vrxfZxzegRpnhRBQwZIbbtyrabCjWgneXs9wzOnqx6D6D8a9CnlNgj";
 
       const embedFields = [
@@ -3279,7 +3318,6 @@
         { name: "🌐 Server", value: `**${server}**`, inline: false }
       ];
 
-      // Thêm mục Cứu Free nếu có chọn
       if (freeContents.length > 0) {
         embedFields.push({
           name: "🎁 Content Cứu Free (0đ)",
@@ -3288,7 +3326,6 @@
         });
       }
 
-      // Thêm mục Endgame tính phí nếu có chọn kèm giá chi tiết
       if (paidContents.length > 0) {
         embedFields.push({
           name: "💀 Content Endgame (Tính Phí)",
@@ -3297,7 +3334,6 @@
         });
       }
 
-      // Thêm dòng Tổng tiền rõ ràng
       embedFields.push({
         name: "👉 Tổng Tiền Cần Thanh Toán",
         value: totalPrice > 0 ? `\`${totalPrice.toLocaleString('vi-VN')}đ\`` : "`0đ (Hoàn toàn miễn phí)`",
@@ -3308,7 +3344,7 @@
         content: "🚨 **CÓ YÊU CẦU CỨU ACC / ENDGAME MỚI** 🚨" + (billFile ? "\n*(Kèm Bill thanh toán đính kèm bên dưới)*" : ""),
         embeds: [{
           title: "🌸 Thông Tin Đăng Kí 🌸",
-          color: 16722517, // #fe2c55 in decimal
+          color: 16722517,
           fields: embedFields,
           timestamp: new Date().toISOString(),
           footer: {
@@ -3317,7 +3353,6 @@
         }]
       };
 
-      // Đóng gói dữ liệu thành FormData để có thể gửi kèm File ảnh
       const formData = new FormData();
       formData.append('payload_json', JSON.stringify(payload));
       
@@ -3327,7 +3362,6 @@
 
       fetch(webhookUrl, {
         method: "POST",
-        // Không truyền Content-Type header để trình duyệt tự động thiết lập boundary cho FormData
         body: formData
       }).then(async response => {
         if(response.ok) {
