@@ -6,6 +6,9 @@
   <title>phalnnn Profile Bio</title>
   <link rel="icon" href="avatar.jpg" type="image/jpeg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     * {
       box-sizing: border-box;
@@ -41,6 +44,11 @@
       flex-direction: column;
       gap: 16px;
       align-items: center;
+      transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .container.wide-mode {
+      max-width: 1120px;
     }
 
     .page-view {
@@ -274,7 +282,6 @@
       margin: 18px 0 10px;
     }
 
-    /* Chibi Chisa ngồi ăn bánh tựa trên viền QR */
     .chibi-sitter {
       position: absolute;
       top: -38px;
@@ -292,7 +299,6 @@
       100% { transform: translateY(-5px); }
     }
 
-    /* Chibi Chisa cầm kéo đứng gác ở mép dưới bên trái */
     .chibi-guard {
       position: absolute;
       bottom: -12px;
@@ -734,7 +740,7 @@
       width: 100%;
       border-radius: 16px;
       overflow: hidden;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       border: 1px solid rgba(254, 44, 85, 0.3);
       cursor: zoom-in;
     }
@@ -760,6 +766,486 @@
       pointer-events: none;
     }
 
+    /* === THANH CHUYỂN 2 CHẾ ĐỘ CHỌN MAP === */
+    .mode-switcher-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+    }
+
+    .mode-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(15, 16, 22, 0.75);
+      color: #b5b8c5;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .mode-tab-btn:hover {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .mode-tab-btn.active-normal {
+      background: linear-gradient(135deg, rgba(254, 44, 85, 0.28), rgba(254, 44, 85, 0.1));
+      border-color: #fe2c55;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(254, 44, 85, 0.45);
+    }
+
+    .mode-tab-btn.active-visual {
+      background: linear-gradient(135deg, rgba(230, 198, 117, 0.26), rgba(230, 198, 117, 0.08));
+      border-color: #e6c675;
+      color: #ffe8a3;
+      box-shadow: 0 0 14px rgba(230, 198, 117, 0.4);
+    }
+
+    .btn-clear-all {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ddd;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-clear-all:hover {
+      background: rgba(254, 44, 85, 0.3);
+      border-color: #fe2c55;
+      color: #fff;
+    }
+
+    .normal-map-selector.hidden {
+      display: none;
+    }
+
+    /* === PHẦN CHỌN MAP THEO ẢNH (WUTHERING WAVES UI) === */
+    .visual-map-selector {
+      display: none;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(230, 198, 117, 0.32);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(230, 198, 117, 0.1), transparent 45%),
+        linear-gradient(145deg, rgba(11, 14, 21, 0.96), rgba(16, 20, 30, 0.96));
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7), inset 0 0 24px rgba(230, 198, 117, 0.06);
+      margin-bottom: 18px;
+      user-select: none;
+    }
+
+    .visual-map-selector.active {
+      display: block;
+      animation: pageFadeIn 0.3s ease;
+    }
+
+    .vms-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(8, 10, 15, 0.65);
+    }
+
+    .vms-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .vms-diamond {
+      width: 10px;
+      height: 10px;
+      background: #e6c675;
+      transform: rotate(45deg);
+      box-shadow: 0 0 10px rgba(230, 198, 117, 0.6);
+      flex-shrink: 0;
+    }
+
+    .vms-title-text h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .vms-title-text span {
+      display: block;
+      font-size: 0.72rem;
+      color: #e6c675;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .vms-hint {
+      font-size: 0.78rem;
+      color: #b8becd;
+      background: rgba(230, 198, 117, 0.08);
+      border: 1px solid rgba(230, 198, 117, 0.25);
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+
+    .vms-workspace {
+      display: grid;
+      grid-template-columns: 235px 1fr;
+      min-height: 440px;
+    }
+
+    .vms-sidebar {
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(9, 11, 16, 0.55);
+    }
+
+    .vms-region-btn {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.02);
+      color: #9ca3af;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.22s ease;
+    }
+
+    .vms-region-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+    }
+
+    .vms-region-btn.active {
+      background: linear-gradient(90deg, rgba(230, 198, 117, 0.2) 0%, rgba(230, 198, 117, 0.04) 100%);
+      border-color: rgba(230, 198, 117, 0.38);
+      color: #ffffff;
+      box-shadow: inset 3px 0 0 #e6c675;
+    }
+
+    .vms-region-emblem {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      filter: brightness(0.75);
+      transition: all 0.22s ease;
+      flex-shrink: 0;
+    }
+
+    .vms-region-btn.active .vms-region-emblem,
+    .vms-region-btn:hover .vms-region-emblem {
+      filter: brightness(1.15) drop-shadow(0 0 6px rgba(230, 198, 117, 0.55));
+    }
+
+    .vms-region-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .vms-region-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .vms-region-sub {
+      font-size: 0.7rem;
+      color: #e6c675;
+      opacity: 0.9;
+    }
+
+    .vms-content {
+      display: flex;
+      flex-direction: column;
+      padding: 16px 18px;
+      min-width: 0;
+    }
+
+    .vms-sub-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .vms-sub-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+      color: #9ca3af;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .vms-sub-tab-btn img {
+      width: 19px;
+      height: 19px;
+      object-fit: contain;
+      opacity: 0.75;
+    }
+
+    .vms-sub-tab-btn:hover {
+      border-color: rgba(230, 198, 117, 0.45);
+      color: #ffffff;
+    }
+
+    .vms-sub-tab-btn.active {
+      background: rgba(230, 198, 117, 0.18);
+      border-color: #e6c675;
+      color: #ffe8a3;
+      box-shadow: 0 0 14px rgba(230, 198, 117, 0.22);
+    }
+
+    .vms-sub-tab-btn.active img {
+      opacity: 1;
+      filter: drop-shadow(0 0 5px rgba(230, 198, 117, 0.6));
+    }
+
+    .vms-cards-scroll {
+      max-height: 500px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .vms-cards-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .vms-cards-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 4px;
+    }
+
+    .vms-cards-scroll::-webkit-scrollbar-thumb {
+      background: rgba(230, 198, 117, 0.35);
+      border-radius: 4px;
+    }
+
+    .vms-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 13px;
+      padding-bottom: 6px;
+    }
+
+    .vms-area-card {
+      position: relative;
+      aspect-ratio: 16 / 9.5;
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(22, 26, 35, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: vmsCascadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    @keyframes vmsCascadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .vms-area-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(230, 198, 117, 0.6);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .vms-area-card.selected {
+      border: 1.5px solid #e6c675;
+      box-shadow:
+        0 0 0 1px rgba(230, 198, 117, 0.45),
+        0 10px 24px rgba(0, 0, 0, 0.68),
+        inset 0 0 22px rgba(230, 198, 117, 0.22);
+    }
+
+    .vms-area-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease, filter 0.25s ease;
+      filter: brightness(0.88);
+    }
+
+    .vms-area-card:hover .vms-area-img,
+    .vms-area-card.selected .vms-area-img {
+      transform: scale(1.05);
+      filter: brightness(1.04);
+    }
+
+    .vms-area-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 12, 17, 0.08) 28%,
+        rgba(10, 12, 17, 0.7) 72%,
+        rgba(8, 10, 15, 0.95) 100%
+      );
+      pointer-events: none;
+    }
+
+    .vms-check-badge {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(10, 12, 18, 0.72);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      transition: all 0.2s ease;
+    }
+
+    .vms-check-badge i {
+      font-size: 11px;
+      color: transparent;
+      transition: color 0.2s ease;
+    }
+
+    .vms-area-card.selected .vms-check-badge {
+      background: #e6c675;
+      border-color: #ffe8a3;
+      box-shadow: 0 0 12px rgba(230, 198, 117, 0.8);
+    }
+
+    .vms-area-card.selected .vms-check-badge i {
+      color: #0b0d12;
+    }
+
+    .vms-filigree {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 64px;
+      height: 64px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      z-index: 3;
+    }
+
+    .vms-area-card.selected .vms-filigree {
+      opacity: 1;
+    }
+
+    .vms-area-footer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .vms-area-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #f3f4f6;
+      line-height: 1.25;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
+    }
+
+    .vms-area-card.selected .vms-area-title {
+      color: #ffe8a3;
+    }
+
+    .vms-area-price {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #e6c675;
+      background: rgba(10, 12, 18, 0.82);
+      border: 1px solid rgba(230, 198, 117, 0.4);
+      padding: 2px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .vms-area-card.selected .vms-area-price {
+      background: #e6c675;
+      color: #0b0d12;
+      border-color: #ffe8a3;
+    }
+
+    @media (max-width: 760px) {
+      .vms-workspace {
+        grid-template-columns: 1fr;
+      }
+      .vms-sidebar {
+        flex-direction: row;
+        overflow-x: auto;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 10px 12px;
+      }
+      .vms-region-btn {
+        flex-shrink: 0;
+      }
+      .vms-cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      }
+    }
+
     .section-title {
       font-size: 1rem;
       font-weight: 700;
@@ -781,6 +1267,9 @@
     }
     @media (min-width: 480px) {
       .map-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .container.wide-mode .map-grid {
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
     }
 
     .map-item {
@@ -886,7 +1375,6 @@
       background: rgba(0, 0, 0, 0.7);
       border-radius: 16px;
       margin: 20px 0 10px;
-      border-left: 5px solid #fe2c55;
       border: 1px solid rgba(254, 44, 85, 0.35);
       box-shadow: 0 0 18px rgba(254, 44, 85, 0.2);
     }
@@ -948,28 +1436,6 @@
       background: #fe2c55;
       border-color: #fe2c55;
       box-shadow: 0 0 10px rgba(254, 44, 85, 0.7);
-      color: #fff;
-    }
-
-    .btn-clear-all {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #ddd;
-      padding: 5px 12px;
-      border-radius: 8px;
-      font-size: 0.75rem;
-      cursor: pointer;
-      transition: all 0.2s;
-      align-self: flex-end;
-      margin-bottom: 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .btn-clear-all:hover {
-      background: rgba(254, 44, 85, 0.3);
-      border-color: #fe2c55;
       color: #fff;
     }
 
@@ -1815,7 +2281,7 @@
   <!-- CANVAS BACKGROUND PARTICLES -->
   <canvas id="particlesCanvas" class="bg-canvas"></canvas>
 
-  <div class="container">
+  <div class="container" id="mainContainer">
 
     <!-- VIEW 1: PROFILE BIO -->
     <div id="viewProfile" class="page-view active">
@@ -1830,14 +2296,12 @@
 
           <!-- KHUNG DONATE ĐÃ TRANG TRÍ CHIBI CHISA -->
           <div class="donate-neon-wrapper">
-            <!-- Chibi Chisa cầm kéo đứng canh gác góc dưới bên trái -->
             <img src="chibi-right1.png" alt="Chibi Guard" class="chibi-guard" onerror="this.src='https://placehold.co/150x150/transparent/fe2c55?text=Chibi+2'">
 
             <div class="donate-box">
               <div class="donate-title">🧋 Donate Tà Tữa <span class="custom-heart">💗</span></div>
               <p class="donate-desc">Quét mã QR để ủng hộ mình ly tà tữa <span class="custom-heart">💗</span></p>
               
-              <!-- Container bọc QR kèm Chibi ngồi ghế bên trên đỉnh -->
               <div class="qr-container-relative">
                 <img src="chibi.png" alt="Chibi Sitter" class="chibi-sitter" onerror="this.src='https://placehold.co/150x150/transparent/fe2c55?text=Chibi+1'">
                 <div class="qr-box-donate">
@@ -1965,94 +2429,132 @@
             <div class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Bấm để phóng to</div>
           </div>
 
-          <div style="text-align: right;">
+          <!-- THANH CHUYỂN 2 CHẾ ĐỘ CHỌN MAP -->
+          <div class="mode-switcher-bar">
+            <div class="mode-tabs">
+              <button type="button" class="mode-tab-btn active-normal" id="tabBtnNormal" onclick="switchMapSelectMode('normal')">
+                <i class="fa-solid fa-list-check"></i> Chọn bình thường
+              </button>
+              <button type="button" class="mode-tab-btn" id="tabBtnVisual" onclick="switchMapSelectMode('visual')">
+                <i class="fa-solid fa-map-location-dot"></i> Chọn map theo ảnh
+              </button>
+            </div>
             <button type="button" class="btn-clear-all" onclick="clearAllSelections()">
               <i class="fa-solid fa-rotate-left"></i> Xóa chọn tất cả
             </button>
           </div>
 
-          <!-- JINZHOU -->
-          <div class="section-title"><i class="fa-solid fa-compass"></i> JINZHOU</div>
-          <div class="map-grid">
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Gorges Of Spirits" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Gorges Of Spirits</span></div><span class="map-price">50k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Jinzhou" data-price="40000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Jinzhou</span></div><span class="map-price">40k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Central Plains" data-price="70000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Central Plains</span></div><span class="map-price">70k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Desorock Highlands" data-price="70000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Desorock Highlands</span></div><span class="map-price">70k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Port City Of Guixu" data-price="70000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Port City Of Guixu</span></div><span class="map-price">70k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Dim Forest" data-price="70000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Dim Forest</span></div><span class="map-price">70k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Wumming Bay" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Wumming Bay</span></div><span class="map-price">50k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Norfall Barrens" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Norfall Barrens</span></div><span class="map-price">50k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Whining Aix's Mire" data-price="75000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Whining Aix's Mire</span></div><span class="map-price">75k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Tiger's Maw Mine" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Tiger's Maw Mine</span></div><span class="map-price">50k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="MT. Firmament" data-price="80000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">MT. Firmament</span></div><span class="map-price">80k</span></label>
+          <!-- PHẦN A: CHỌN MAP THEO ẢNH (WUTHERING WAVES UI) -->
+          <div id="visualMapSelector" class="visual-map-selector">
+            <div class="vms-top-bar">
+              <div class="vms-title-group">
+                <div class="vms-diamond"></div>
+                <div class="vms-title-text">
+                  <h2>Exploration Map Select</h2>
+                  <span id="vms-active-subtitle">Huanglong · Mengzhou</span>
+                </div>
+              </div>
+              <div class="vms-hint">
+                <i class="fa-solid fa-hand-pointer" style="color: #e6c675;"></i> Bấm vào ảnh khu vực để thêm / bỏ chọn
+              </div>
+            </div>
+
+            <div class="vms-workspace">
+              <aside class="vms-sidebar" id="vms-region-sidebar"></aside>
+              <div class="vms-content">
+                <div class="vms-sub-tabs" id="vms-sub-tabs"></div>
+                <div class="vms-cards-scroll">
+                  <div class="vms-cards-grid" id="vms-cards-grid"></div>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <!-- THE BLACK SHORES -->
-          <div class="section-title"><i class="fa-solid fa-water"></i> THE BLACK SHORES</div>
-          <div class="map-grid">
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Black Shores" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Black Shores</span></div><span class="map-price">60k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Tethys Deep" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Tethys Deep</span></div><span class="map-price">60k</span></label>
+          <!-- PHẦN B: CHỌN BÌNH THƯỜNG (CHECKBOX LIST) -->
+          <div id="normalMapSelector" class="normal-map-selector">
+            <!-- JINZHOU -->
+            <div class="section-title"><i class="fa-solid fa-compass"></i> JINZHOU</div>
+            <div class="map-grid">
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="gorges_of_spirits" data-name="Gorges Of Spirits" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Gorges Of Spirits</span></div><span class="map-price">50k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="jinzhou" data-name="Jinzhou" data-price="40000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Jinzhou</span></div><span class="map-price">40k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="central_plains" data-name="Central Plains" data-price="70000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Central Plains</span></div><span class="map-price">70k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="desorock_highlands" data-name="Desorock Highlands" data-price="70000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Desorock Highlands</span></div><span class="map-price">70k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="port_city_of_guixu" data-name="Port City Of Guixu" data-price="70000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Port City Of Guixu</span></div><span class="map-price">70k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="dim_forest" data-name="Dim Forest" data-price="70000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Dim Forest</span></div><span class="map-price">70k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="wumming_bay" data-name="Wumming Bay" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Wumming Bay</span></div><span class="map-price">50k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="norfall_barrens" data-name="Norfall Barrens" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Norfall Barrens</span></div><span class="map-price">50k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="whining_aixs_mire" data-name="Whining Aix's Mire" data-price="75000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Whining Aix's Mire</span></div><span class="map-price">75k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="tigers_maw_mine" data-name="Tiger's Maw Mine" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Tiger's Maw Mine</span></div><span class="map-price">50k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="mt_firmament" data-name="MT. Firmament" data-price="80000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">MT. Firmament</span></div><span class="map-price">80k</span></label>
+            </div>
+
+            <!-- THE BLACK SHORES -->
+            <div class="section-title"><i class="fa-solid fa-water"></i> THE BLACK SHORES</div>
+            <div class="map-grid">
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="black_shores" data-name="Black Shores" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Black Shores</span></div><span class="map-price">60k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="tethys_deep" data-name="Tethys Deep" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Tethys Deep</span></div><span class="map-price">60k</span></label>
+            </div>
+
+            <!-- RINASCITA -->
+            <div class="section-title"><i class="fa-solid fa-feather"></i> RINASCITA</div>
+            <div class="map-grid">
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="ragunna_city" data-name="Ragunna City" data-price="15000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Ragunna City</span></div><span class="map-price">15k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="averado_vault" data-name="Averado Vault" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Averado Vault</span></div><span class="map-price">60k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="penitents_end" data-name="Penitent's End" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Penitent's End</span></div><span class="map-price">50k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="whisperwind_haven" data-name="Whisperwind Haven" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Whisperwind Haven</span></div><span class="map-price">50k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="nimbus_sanctum" data-name="Nimbus Sanctum" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Nimbus Sanctum</span></div><span class="map-price">60k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="fagaceae_peninsula" data-name="Fagaceae Peninsula" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Fagaceae Peninsula</span></div><span class="map-price">50k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="thessaleo_fells" data-name="Thessaleo Fells" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Thessaleo Fells</span></div><span class="map-price">50k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="riccioli_islands" data-name="Riccioli Islands" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Riccioli Islands</span></div><span class="map-price">50k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="vault_underground" data-name="Vault Underground" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Vault Underground</span></div><span class="map-price">60k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="avinoleum" data-name="Avinoleum" data-price="70000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Avinoleum</span></div><span class="map-price">70k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="beohr_waters" data-name="Beohr Waters" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Beohr Waters</span></div><span class="map-price">60k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="septimont" data-name="Septimont" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Septimont</span></div><span class="map-price">60k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="fabricatorium_of_deep" data-name="Fabricatorium of Deep" data-price="40000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Fabricatorium of Deep</span></div><span class="map-price">40k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="sanguis_plateaus" data-name="Sanguis Plateaus" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Sanguis Plateaus</span></div><span class="map-price">50k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="hallowed_reach" data-name="Hallowed Reach" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Hallowed Reach</span></div><span class="map-price">50k</span></label>
+            </div>
+
+            <!-- ROYA FROSTLANDS -->
+            <div class="section-title"><i class="fa-regular fa-snowflake"></i> ROYA FROSTLANDS</div>
+            <div class="map-grid">
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="frostlands_transit_port" data-name="Frostlands Transit Port" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Frostlands Transit Port</span></div><span class="map-price">60k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="mount_gjallar" data-name="Mount Gjallar" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Mount Gjallar</span></div><span class="map-price">60k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="starblind_crashsite" data-name="Starblind Crashsite" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Starblind Crashsite</span></div><span class="map-price">60k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="upphaf_forest_ruins" data-name="Upphaf Forest Ruins" data-price="70000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Upphaf Forest Ruins</span></div><span class="map-price">70k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="tidelost_forest" data-name="Tidelost Forest" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Tidelost Forest</span></div><span class="map-price">60k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="etching_plains" data-name="Etching Plains" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Etching Plains</span></div><span class="map-price">60k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="startorch_academy" data-name="Startorch Academy" data-price="15000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Startorch Academy</span></div><span class="map-price">15k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="starward_riseway" data-name="Starward Riseway" data-price="15000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Starward Riseway</span></div><span class="map-price">15k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="fangspire_chasm" data-name="Fangspire Chasm" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Fangspire Chasm</span></div><span class="map-price">60k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="bjartr_woods" data-name="Bjartr Woods" data-price="40000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Bjartr Woods</span></div><span class="map-price">40k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="stagnant_run" data-name="Stagnant Run" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Stagnant Run</span></div><span class="map-price">50k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="rebirth_uplands" data-name="Rebirth Uplands" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Rebirth Uplands</span></div><span class="map-price">50k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="mawburrow_desert" data-name="Mawburrow Desert" data-price="20000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Mawburrow Desert</span></div><span class="map-price">20k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="giants_gaze" data-name="Giant's Gaze" data-price="40000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Giant's Gaze</span></div><span class="map-price">40k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="solisia_landing" data-name="Solisia Landing" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Solisia Landing</span></div><span class="map-price">60k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="sealed_fissure" data-name="Sealed Fissure" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Sealed Fissure</span></div><span class="map-price">60k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="silent_crag" data-name="Silent Crag" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Silent Crag</span></div><span class="map-price">60k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="dimmr_deep" data-name="Dimmr Deep" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Dimmr Deep</span></div><span class="map-price">60k</span></label>
+            </div>
+
+            <!-- MENGZHOU -->
+            <div class="section-title"><i class="fa-solid fa-mountain-sun"></i> MENGZHOU</div>
+            <div class="map-grid">
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="xuanfang_hold" data-name="Xuanfang Hold" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Xuanfang Hold</span></div><span class="map-price">60k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="western_fang_peaks" data-name="Western Fang Peaks" data-price="70000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Western Fang Peaks</span></div><span class="map-price">70k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="southern_yuan_hills" data-name="Southern Yuan Hills" data-price="70000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Southern Yuan Hills</span></div><span class="map-price">70k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="eastern_xuan_peaks" data-name="Eastern Xuan Peaks" data-price="70000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Eastern Xuan Peaks</span></div><span class="map-price">70k</span></label>
+              <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="snexus_of_mengzhou" data-name="S.Nexus of MengZhou" data-price="100000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">S.Nexus of MengZhou</span></div><span class="map-price">100k</span></label>
+            </div>
           </div>
 
-          <!-- RINASCITA -->
-          <div class="section-title"><i class="fa-solid fa-feather"></i> RINASCITA</div>
-          <div class="map-grid">
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Ragunna City" data-price="15000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Ragunna City</span></div><span class="map-price">15k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Averado Vault" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Averado Vault</span></div><span class="map-price">60k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Penitent's End" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Penitent's End</span></div><span class="map-price">50k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Whisperwind Haven" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Whisperwind Haven</span></div><span class="map-price">50k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Nimbus Sanctum" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Nimbus Sanctum</span></div><span class="map-price">60k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Fagaceae Peninsula" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Fagaceae Peninsula</span></div><span class="map-price">50k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Thessaleo Fells" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Thessaleo Fells</span></div><span class="map-price">50k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Riccioli Islands" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Riccioli Islands</span></div><span class="map-price">50k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Vault Underground" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Vault Underground</span></div><span class="map-price">60k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Avinoleum" data-price="70000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Avinoleum</span></div><span class="map-price">70k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Beohr Waters" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Beohr Waters</span></div><span class="map-price">60k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Septimont" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Septimont</span></div><span class="map-price">60k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Fabricatorium of Deep" data-price="40000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Fabricatorium of Deep</span></div><span class="map-price">40k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Sanguis Plateaus" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Sanguis Plateaus</span></div><span class="map-price">50k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Hallowed Reach" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Hallowed Reach</span></div><span class="map-price">50k</span></label>
-          </div>
-
-          <!-- ROYA FROSTLANDS -->
-          <div class="section-title"><i class="fa-regular fa-snowflake"></i> ROYA FROSTLANDS</div>
-          <div class="map-grid">
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Frostlands Transit Port" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Frostlands Transit Port</span></div><span class="map-price">60k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Mount Gjallar" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Mount Gjallar</span></div><span class="map-price">60k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Starblind Crashsite" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Starblind Crashsite</span></div><span class="map-price">60k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Upphaf Forest Ruins" data-price="70000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Upphaf Forest Ruins</span></div><span class="map-price">70k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Tidelost Forest" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Tidelost Forest</span></div><span class="map-price">60k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Etching Plains" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Etching Plains</span></div><span class="map-price">60k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Startorch Academy" data-price="15000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Startorch Academy</span></div><span class="map-price">15k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Starward Riseway" data-price="15000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Starward Riseway</span></div><span class="map-price">15k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Fangspire Chasm" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Fangspire Chasm</span></div><span class="map-price">60k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Bjartr Woods" data-price="40000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Bjartr Woods</span></div><span class="map-price">40k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Stagnant Run" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Stagnant Run</span></div><span class="map-price">50k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Rebirth Uplands" data-price="50000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Rebirth Uplands</span></div><span class="map-price">50k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Mawburrow Desert" data-price="20000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Mawburrow Desert</span></div><span class="map-price">20k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Giant's Gaze" data-price="40000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Giant's Gaze</span></div><span class="map-price">40k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Solisia Landing" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Solisia Landing</span></div><span class="map-price">60k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Sealed Fissure" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Sealed Fissure</span></div><span class="map-price">60k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Silent Crag" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Silent Crag</span></div><span class="map-price">60k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Dimmr Deep" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Dimmr Deep</span></div><span class="map-price">60k</span></label>
-          </div>
-
-          <!-- MENGZHOU -->
-          <div class="section-title"><i class="fa-solid fa-mountain-sun"></i> MENGZHOU</div>
-          <div class="map-grid">
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Xuanfang Hold" data-price="60000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Xuanfang Hold</span></div><span class="map-price">60k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Western Fang Peaks" data-price="70000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Western Fang Peaks</span></div><span class="map-price">70k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Southern Yuan Hills" data-price="70000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Southern Yuan Hills</span></div><span class="map-price">70k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Eastern Xuan Peaks" data-price="70000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Eastern Xuan Peaks</span></div><span class="map-price">70k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="S.Nexus of MengZhou" data-price="100000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">S.Nexus of MengZhou</span></div><span class="map-price">100k</span></label>
-          </div>
-
-          <!-- DAILY -->
+          <!-- DAILY (LUÔN HIỂN THỊ DƯỚI CÙNG ĐỂ TIỆN CHỌN KÈM MAP) -->
           <div class="section-title"><i class="fa-solid fa-calendar-check"></i> DAILY</div>
           <div class="map-grid">
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Daily 1 Ngày" data-price="5000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Daily: 1 Ngày</span></div><span class="map-price">5k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Daily 1 Tuần" data-price="30000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Daily: 1 Tuần</span></div><span class="map-price">30k</span></label>
-            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-name="Daily 1 Tháng" data-price="100000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Daily: 1 Tháng</span></div><span class="map-price">100k</span></label>
+            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="daily_1d" data-name="Daily 1 Ngày" data-price="5000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Daily: 1 Ngày</span></div><span class="map-price">5k</span></label>
+            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="daily_1w" data-name="Daily 1 Tuần" data-price="30000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Daily: 1 Tuần</span></div><span class="map-price">30k</span></label>
+            <label class="map-item"><div class="map-info"><input type="checkbox" class="map-cb" data-key="daily_1m" data-name="Daily 1 Tháng" data-price="100000"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name">Daily: 1 Tháng</span></div><span class="map-price">100k</span></label>
           </div>
 
           <div class="total-box">
@@ -2382,11 +2884,14 @@
   <audio id="bgAudio" preload="auto"></audio>
 
   <script>
+    let currentMapMode = 'normal'; // 'normal' hoặc 'visual'
+
     /* CHUYỂN ĐỔI VIEW (SPA) */
     function switchView(viewName) {
       const viewProfile = document.getElementById('viewProfile');
       const viewService = document.getElementById('viewService');
       const viewCiuAcc = document.getElementById('viewCiuAcc');
+      const mainContainer = document.getElementById('mainContainer');
       
       viewProfile.classList.remove('active');
       viewService.classList.remove('active');
@@ -2394,6 +2899,11 @@
 
       if (viewName === 'service') {
         viewService.classList.add('active');
+        if (currentMapMode === 'visual') {
+          mainContainer.classList.add('wide-mode');
+        } else {
+          mainContainer.classList.remove('wide-mode');
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
         updateQR();
         
@@ -2402,6 +2912,7 @@
           loadSong(currentSongIndex, isMusicPlaying, 0);
         }
       } else if (viewName === 'ciuAcc') {
+        mainContainer.classList.remove('wide-mode');
         viewCiuAcc.classList.add('active');
         window.scrollTo({ top: 0, behavior: 'smooth' });
         
@@ -2415,6 +2926,7 @@
           }).catch(e => console.log('Chặn autoplay:', e));
         }
       } else {
+        mainContainer.classList.remove('wide-mode');
         viewProfile.classList.add('active');
         window.scrollTo({ top: 0, behavior: 'smooth' });
         
@@ -2423,6 +2935,385 @@
           loadSong(currentSongIndex, isMusicPlaying, 0);
         }
       }
+    }
+
+    /* CHUYỂN ĐỔI 2 CHẾ ĐỘ CHỌN MAP TRONG DỊCH VỤ CÀY THUÊ */
+    function switchMapSelectMode(mode) {
+      currentMapMode = mode;
+      const normalBox = document.getElementById('normalMapSelector');
+      const visualBox = document.getElementById('visualMapSelector');
+      const btnNormal = document.getElementById('tabBtnNormal');
+      const btnVisual = document.getElementById('tabBtnVisual');
+      const mainContainer = document.getElementById('mainContainer');
+
+      if (mode === 'visual') {
+        normalBox.classList.add('hidden');
+        visualBox.classList.add('active');
+        btnNormal.classList.remove('active-normal');
+        btnVisual.classList.add('active-visual');
+        mainContainer.classList.add('wide-mode');
+        renderVisualCards();
+      } else {
+        visualBox.classList.remove('active');
+        normalBox.classList.remove('hidden');
+        btnVisual.classList.remove('active-visual');
+        btnNormal.classList.add('active-normal');
+        mainContainer.classList.remove('wide-mode');
+      }
+    }
+
+    /* DỮ LIỆU CHỌN MAP THEO ẢNH (ĐỒNG BỘ KEY VỚI CHECKBOX) */
+    const VISUAL_REGIONS_DATA = [
+      {
+        id: "huanglong",
+        name: "Huanglong",
+        emblem: "ww/Huanglong_Emblem.png",
+        subRegions: [
+          {
+            id: "mengzhou",
+            name: "Mengzhou",
+            emblem: "ww/Mengzhou_Emblem.png",
+            areas: [
+              { key: "snexus_of_mengzhou", name: "S.Nexus of MengZhou", price: 100000, img: "ww/Simulacrum_Nexus_of_Mengzhou.png" },
+              { key: "xuanfang_hold", name: "Xuanfang Hold", price: 60000, img: "ww/Xuanfang_Hold.png" },
+              { key: "eastern_xuan_peaks", name: "Eastern Xuan Peaks", price: 70000, img: "ww/Eastern_Xuan_Peaks.png" },
+              { key: "western_fang_peaks", name: "Western Fang Peaks", price: 70000, img: "ww/Western_Fang_Peaks.png" },
+              { key: "southern_yuan_hills", name: "Southern Yuan Hills", price: 70000, img: "ww/Southern_Yuan_Hills.png" }
+            ]
+          },
+          {
+            id: "jinzhou",
+            name: "Jinzhou",
+            emblem: "ww/Huanglong_Emblem.png",
+            areas: [
+              { key: "jinzhou", name: "Jinzhou", price: 40000, img: "ww/Jinzhou.png" },
+              { key: "gorges_of_spirits", name: "Gorges Of Spirits", price: 50000, img: "ww/Gorges_of_Spirits.png" },
+              { key: "central_plains", name: "Central Plains", price: 70000, img: "ww/Central_Plains.png" },
+              { key: "desorock_highlands", name: "Desorock Highlands", price: 70000, img: "ww/Desorock_Highland.png" },
+              { key: "port_city_of_guixu", name: "Port City Of Guixu", price: 70000, img: "ww/Port_City_of_Guixu.png" },
+              { key: "tigers_maw_mine", name: "Tiger's Maw Mine", price: 50000, img: "ww/Tigers_maw_mine.png" },
+              { key: "dim_forest", name: "Dim Forest", price: 70000, img: "ww/Giant_banyan.png" },
+              { key: "whining_aixs_mire", name: "Whining Aix's Mire", price: 75000, img: "ww/Whining_Aix%2527s_Mire.png" },
+              { key: "wumming_bay", name: "Wumming Bay", price: 50000, img: "ww/Wuming_Bay.png" },
+              { key: "norfall_barrens", name: "Norfall Barrens", price: 50000, img: "ww/Crownless_statue.png" },
+              { key: "mt_firmament", name: "MT. Firmament", price: 80000, img: "ww/Mt._Firmament.png" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "black-shores",
+        name: "The Black Shores",
+        emblem: "ww/The_Black_Shores_Emblem.png",
+        subRegions: [
+          {
+            id: "black-shores-main",
+            name: "The Black Shores",
+            emblem: "ww/The_Black_Shores_Emblem.png",
+            areas: [
+              { key: "black_shores", name: "Black Shores", price: 60000, img: "ww/Black Shores Archipelago.png" },
+              { key: "tethys_deep", name: "Tethys Deep", price: 60000, img: "ww/Tethys' Deep.png" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "rinascita",
+        name: "Rinascita",
+        emblem: "ww/Rinascita_Emblem.png",
+        subRegions: [
+          {
+            id: "septimont",
+            name: "Septimont",
+            emblem: "ww/Septimont_Emblem.png",
+            areas: [
+              { key: "septimont", name: "Septimont", price: 60000, img: "ww/Septimont.png" },
+              { key: "sanguis_plateaus", name: "Sanguis Plateaus", price: 50000, img: "ww/Sanguis_Plateaus.png" },
+              { key: "fabricatorium_of_deep", name: "Fabricatorium of Deep", price: 40000, img: "ww/Fabricatorium_of_the_Deep.png" }
+            ]
+          },
+          {
+            id: "ragunna",
+            name: "Ragunna",
+            emblem: "ww/Rinascita_Emblem.png",
+            areas: [
+              { key: "ragunna_city", name: "Ragunna City", price: 15000, img: "ww/Ragunna_City.png" },
+              { key: "whisperwind_haven", name: "Whisperwind Haven", price: 50000, img: "ww/Whisperwind_Haven.png" },
+              { key: "hallowed_reach", name: "Hallowed Reach", price: 50000, img: "ww/Hallowed_Reach.png" },
+              { key: "nimbus_sanctum", name: "Nimbus Sanctum", price: 60000, img: "ww/Nimbus_Sanctum.png" },
+              { key: "penitents_end", name: "Penitent's End", price: 50000, img: "ww/Penitent%2527s_End.png" },
+              { key: "fagaceae_peninsula", name: "Fagaceae Peninsula", price: 50000, img: "" },
+              { key: "thessaleo_fells", name: "Thessaleo Fells", price: 50000, img: "ww/Thessaleo_Fells.png" },
+              { key: "averado_vault", name: "Averado Vault", price: 60000, img: "ww/Averardo_Vault.png" },
+              { key: "vault_underground", name: "Vault Underground", price: 60000, img: "ww/Vault_Underground.png" },
+              { key: "riccioli_islands", name: "Riccioli Islands", price: 50000, img: "ww/Riccioli_Islands.png" },
+              { key: "beohr_waters", name: "Beohr Waters", price: 60000, img: "ww/Beohr_Waters.png" },
+              { key: "avinoleum", name: "Avinoleum", price: 70000, img: "ww/Avinoleum.png" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "roya-frostlands",
+        name: "Roya Frostlands",
+        emblem: "ww/Roya_Frostlands_Emblem.png",
+        subRegions: [
+          {
+            id: "dimmer-plains",
+            name: "Dimmer Plains",
+            emblem: "ww/Roya_Tribe_Emblem.png",
+            areas: [
+              { key: "dimmr_deep", name: "Dimmr Deep", price: 60000, img: "ww/Dimmr_Deep.png" },
+              { key: "silent_crag", name: "Silent Crag", price: 60000, img: "ww/Silent_Crag.png" },
+              { key: "sealed_fissure", name: "Sealed Fissure", price: 60000, img: "ww/Sealed_Fissure.png" },
+              { key: "solisia_landing", name: "Solisia Landing", price: 60000, img: "ww/Solisia_Landing.png" }
+            ]
+          },
+          {
+            id: "frostlands-surface",
+            name: "Frostlands Surface",
+            emblem: "ww/Roya_Frostlands_Emblem.png",
+            areas: [
+              { key: "frostlands_transit_port", name: "Frostlands Transit Port", price: 60000, img: "ww/Frostlands_Transit_Port.png" },
+              { key: "mount_gjallar", name: "Mount Gjallar", price: 60000, img: "ww/Mount_Gjallar.png" },
+              { key: "starblind_crashsite", name: "Starblind Crashsite", price: 60000, img: "ww/Starblind_Crashsite.png" },
+              { key: "upphaf_forest_ruins", name: "Upphaf Forest Ruins", price: 70000, img: "ww/Upphaf_Forest_Ruins.png" },
+              { key: "tidelost_forest", name: "Tidelost Forest", price: 60000, img: "ww/Tidelost_Forest.png" }
+            ]
+          },
+          {
+            id: "lahai-roi",
+            name: "Lahai-Roi",
+            emblem: "ww/Spacetrek_Collective_Emblem.png",
+            areas: [
+              { key: "startorch_academy", name: "Startorch Academy", price: 15000, img: "ww/Startorch_Academy.png" },
+              { key: "starward_riseway", name: "Starward Riseway", price: 15000, img: "ww/Starward_Riseway.png" },
+              { key: "fangspire_chasm", name: "Fangspire Chasm", price: 60000, img: "ww/Fangspire_Chasm.png" },
+              { key: "bjartr_woods", name: "Bjartr Woods", price: 40000, img: "ww/Bjartr_Woods.png" },
+              { key: "stagnant_run", name: "Stagnant Run", price: 50000, img: "ww/Stagnant_Run.png" },
+              { key: "rebirth_uplands", name: "Rebirth Uplands", price: 50000, img: "ww/Rebirth_Uplands.png" },
+              { key: "etching_plains", name: "Etching Plains", price: 60000, img: "ww/Etching_Plains.png" },
+              { key: "mawburrow_desert", name: "Mawburrow Desert", price: 20000, img: "ww/Mawburrow_Desert.png" },
+              { key: "giants_gaze", name: "Giant's Gaze", price: 40000, img: "ww/Giant%2527s_Gaze.png" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let vmsActiveRegionIdx = 0;
+    let vmsActiveSubIdx = 0;
+
+    function createVmsFallbackUri(label) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1a2232"/>
+              <stop offset="100%" stop-color="#0d1118"/>
+            </linearGradient>
+          </defs>
+          <rect width="640" height="380" fill="url(#g)"/>
+          <polygon points="320,115 345,140 320,165 295,140" fill="none" stroke="#e6c675" stroke-width="2" opacity="0.6"/>
+          <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle"
+                fill="#9ca3af" font-family="sans-serif" font-size="16" letter-spacing="1">
+            ${label.replace(/&/g, "&amp;").replace(/</g, "&lt;")}
+          </text>
+        </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function createVmsEmblemFallback() {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+          <polygon points="20,4 36,20 20,36 4,20" fill="none" stroke="#e6c675" stroke-width="2"/>
+          <circle cx="20" cy="20" r="4" fill="#e6c675"/>
+        </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function isAreaKeyChecked(key) {
+      const cb = document.querySelector(`.map-cb[data-key="${key}"]`);
+      return cb ? cb.checked : false;
+    }
+
+    function toggleAreaByKey(key) {
+      const cb = document.querySelector(`.map-cb[data-key="${key}"]`);
+      if (cb) {
+        cb.checked = !cb.checked;
+        updateQR();
+      }
+    }
+
+    function renderVisualSidebar() {
+      const sidebarEl = document.getElementById("vms-region-sidebar");
+      if (!sidebarEl) return;
+      sidebarEl.innerHTML = "";
+
+      VISUAL_REGIONS_DATA.forEach((region, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "vms-region-btn" + (idx === vmsActiveRegionIdx ? " active" : "");
+
+        const img = document.createElement("img");
+        img.className = "vms-region-emblem";
+        img.src = region.emblem;
+        img.alt = region.name;
+        img.onerror = () => { img.src = createVmsEmblemFallback(); };
+
+        const info = document.createElement("div");
+        info.className = "vms-region-info";
+
+        const nameEl = document.createElement("span");
+        nameEl.className = "vms-region-name";
+        nameEl.textContent = region.name;
+
+        const selectedInRegion = region.subRegions.reduce(
+          (acc, s) => acc + s.areas.filter(a => isAreaKeyChecked(a.key)).length,
+          0
+        );
+        const totalInRegion = region.subRegions.reduce((acc, s) => acc + s.areas.length, 0);
+
+        const subEl = document.createElement("span");
+        subEl.className = "vms-region-sub";
+        subEl.textContent = selectedInRegion > 0
+          ? `Đã chọn ${selectedInRegion}/${totalInRegion}`
+          : `${totalInRegion} khu vực`;
+
+        info.appendChild(nameEl);
+        info.appendChild(subEl);
+        btn.appendChild(img);
+        btn.appendChild(info);
+
+        btn.addEventListener("click", () => {
+          if (vmsActiveRegionIdx === idx) return;
+          vmsActiveRegionIdx = idx;
+          vmsActiveSubIdx = 0;
+          renderVisualAll();
+        });
+
+        sidebarEl.appendChild(btn);
+      });
+    }
+
+    function renderVisualSubTabs() {
+      const subTabsEl = document.getElementById("vms-sub-tabs");
+      if (!subTabsEl) return;
+      const currentRegion = VISUAL_REGIONS_DATA[vmsActiveRegionIdx];
+      subTabsEl.innerHTML = "";
+
+      currentRegion.subRegions.forEach((sub, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "vms-sub-tab-btn" + (idx === vmsActiveSubIdx ? " active" : "");
+
+        const img = document.createElement("img");
+        img.src = sub.emblem;
+        img.alt = sub.name;
+        img.onerror = () => { img.src = createVmsEmblemFallback(); };
+
+        const span = document.createElement("span");
+        span.textContent = sub.name;
+
+        btn.appendChild(img);
+        btn.appendChild(span);
+
+        btn.addEventListener("click", () => {
+          if (vmsActiveSubIdx === idx) return;
+          vmsActiveSubIdx = idx;
+          renderVisualSubTabs();
+          renderVisualCards();
+        });
+
+        subTabsEl.appendChild(btn);
+      });
+    }
+
+    function renderVisualCards() {
+      const cardsGridEl = document.getElementById("vms-cards-grid");
+      const subtitleEl = document.getElementById("vms-active-subtitle");
+      if (!cardsGridEl || !subtitleEl) return;
+
+      const currentRegion = VISUAL_REGIONS_DATA[vmsActiveRegionIdx];
+      const currentSub = currentRegion.subRegions[vmsActiveSubIdx];
+      subtitleEl.textContent = `${currentRegion.name} · ${currentSub.name}`;
+
+      cardsGridEl.innerHTML = "";
+
+      currentSub.areas.forEach((area, idx) => {
+        const checked = isAreaKeyChecked(area.key);
+        const card = document.createElement("div");
+        card.className = "vms-area-card" + (checked ? " selected" : "");
+        card.style.animationDelay = `${idx * 0.035}s`;
+        card.dataset.key = area.key;
+
+        const img = document.createElement("img");
+        img.className = "vms-area-img";
+        img.src = area.img || createVmsFallbackUri(area.name);
+        img.alt = area.name;
+        img.loading = "lazy";
+        img.onerror = () => { img.src = createVmsFallbackUri(area.name); };
+
+        const gradient = document.createElement("div");
+        gradient.className = "vms-area-gradient";
+
+        const badge = document.createElement("div");
+        badge.className = "vms-check-badge";
+        badge.innerHTML = `<i class="fa-solid fa-check"></i>`;
+
+        const filigree = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        filigree.setAttribute("class", "vms-filigree");
+        filigree.setAttribute("viewBox", "0 0 72 72");
+        filigree.innerHTML = `
+          <path d="M16 4 H68 V56" fill="none" stroke="#e6c675" stroke-width="1.8" opacity="0.9"/>
+          <path d="M32 10 H62 V40" fill="none" stroke="#ffe8a3" stroke-width="1.1" opacity="0.7"/>
+          <polygon points="62,10 66,14 62,18 58,14" fill="#ffe8a3"/>
+        `;
+
+        const footer = document.createElement("div");
+        footer.className = "vms-area-footer";
+
+        const title = document.createElement("div");
+        title.className = "vms-area-title";
+        title.textContent = area.name;
+
+        const priceTag = document.createElement("div");
+        priceTag.className = "vms-area-price";
+        priceTag.textContent = (area.price / 1000) + "k";
+
+        footer.appendChild(title);
+        footer.appendChild(priceTag);
+
+        card.appendChild(img);
+        card.appendChild(gradient);
+        card.appendChild(badge);
+        card.appendChild(filigree);
+        card.appendChild(footer);
+
+        card.addEventListener("click", () => {
+          toggleAreaByKey(area.key);
+        });
+
+        cardsGridEl.appendChild(card);
+      });
+    }
+
+    function syncVisualCardsState() {
+      document.querySelectorAll(".vms-area-card").forEach(card => {
+        const key = card.dataset.key;
+        if (isAreaKeyChecked(key)) {
+          card.classList.add("selected");
+        } else {
+          card.classList.remove("selected");
+        }
+      });
+      renderVisualSidebar();
+    }
+
+    function renderVisualAll() {
+      renderVisualSidebar();
+      renderVisualSubTabs();
+      renderVisualCards();
     }
 
     const myBankConfig = {
@@ -2920,7 +3811,7 @@
 
     /* HIỆU ỨNG THẢ TIM KHI CLICK & BACKGROUND PARTICLES */
     document.addEventListener('click', function(e) {
-      if(e.target.closest('button') || e.target.closest('input') || e.target.closest('a')) return;
+      if(e.target.closest('button') || e.target.closest('input') || e.target.closest('a') || e.target.closest('.vms-area-card')) return;
 
       const heart = document.createElement('i');
       heart.className = 'fa-solid fa-heart click-heart-anim';
@@ -3075,6 +3966,8 @@
       
       autoQrImg.src = qrUrl;
 
+      syncVisualCardsState();
+
       if (document.getElementById('selectedModal').classList.contains('active')) {
         renderSelectedList();
       }
@@ -3087,6 +3980,8 @@
 
     checkboxes.forEach(cb => cb.addEventListener('change', updateQR));
     clientNameInput.addEventListener('input', updateQR);
+
+    renderVisualAll();
 
     function renderSelectedList() {
       const listContainer = document.getElementById('selectedItemsList');
