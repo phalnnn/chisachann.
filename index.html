@@ -2975,14 +2975,14 @@
 
     /* DỮ LIỆU CHỌN MAP THEO ẢNH (ĐỒNG BỘ KEY VỚI CHECKBOX) */
     const VISUAL_REGIONS_DATA = [
-      { id: "new-federation", name: "New Federation", emblem: "", subRegions: [{ id: "sierra-buffalo", name: "Sierra Buffalo", emblem: "", areas: [
-              { key: "south_sierra_buffalo", name: "South Sierra Buffalo", price: 70000, img: "" },
-              { key: "saltcoral_springs", name: "Saltcoral Springs", price: 70000, img: "" },
-              { key: "the_lawless_zone", name: "The Lawless Zone", price: 70000, img: "" },
-              { key: "dust_plains", name: "Dust Plains", price: 70000, img: "" },
-              { key: "sunken_deep", name: "Sunken Deep", price: 70000, img: "" },
-              { key: "abyssal_sands", name: "Abyssal Sands", price: 70000, img: "" },
-              { key: "archspring_depths", name: "Archspring Depths", price: 70000, img: "" }
+      { id: "new-federation", name: "New Federation", emblem: "ww/New_Federation_Emblem.png", subRegions: [{ id: "sierra-buffalo", name: "Sierra Buffalo", emblem: "ww/Sierra_Buffalo_Emblem.png", areas: [
+              { key: "south_sierra_buffalo", name: "South Sierra Buffalo", price: 70000, img: "ww/south_sierra_buffalo.png" },
+              { key: "saltcoral_springs", name: "Saltcoral Springs", price: 70000, img: "ww/saltcoral_springs.png" },
+              { key: "the_lawless_zone", name: "The Lawless Zone", price: 70000, img: "ww/the_lawless_zone.png" },
+              { key: "dust_plains", name: "Dust Plains", price: 70000, img: "ww/dust_plains.png" },
+              { key: "sunken_deep", name: "Sunken Deep", price: 70000, img: "ww/sunken_deep.png" },
+              { key: "abyssal_sands", name: "Abyssal Sands", price: 70000, img: "ww/abyssal_sands.png" },
+              { key: "archspring_depths", name: "Archspring Depths", price: 70000, img: "ww/archspring_depths.png" }
       ] }] },
       {
         id: "huanglong",
@@ -3698,6 +3698,9 @@
 
     let lastTrailTime = 0;
 
+    const mascotMessages = ["có nhận map mới nha mn", "Cảm ơn bạn đã ủng hộ 💗"];
+    let mascotMessageIndex = 0;
+
     function initMascotMessages() {
       setTimeout(() => {
         if (!isPaused) mascotBubble.classList.remove('show');
@@ -3705,7 +3708,8 @@
 
       setInterval(() => {
         if (!isPaused) {
-          mascotBubble.textContent = "Cảm ơn bạn đã ủng hộ 💗";
+          mascotBubble.textContent = mascotMessages[mascotMessageIndex];
+          mascotMessageIndex = (mascotMessageIndex + 1) % mascotMessages.length;
           mascotBubble.classList.add('show');
           setTimeout(() => {
             if (!isPaused) mascotBubble.classList.remove('show');
