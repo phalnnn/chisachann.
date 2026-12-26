@@ -1,0 +1,547 @@
+{
+  "version": 1,
+  "regions": [
+    {
+      "id": "new-federation",
+      "name": "New Federation",
+      "emblem": "ww/New_Federation_Emblem.png",
+      "subRegions": [
+        {
+          "id": "sierra-buffalo",
+          "name": "Sierra Buffalo",
+          "emblem": "ww/Sierra_Buffalo_Emblem.png",
+          "areas": [
+            {
+              "key": "south_sierra_buffalo",
+              "name": "South Sierra Buffalo",
+              "price": 60000,
+              "img": "ww/south_sierra_buffalo.png"
+            },
+            {
+              "key": "saltcoral_springs",
+              "name": "Saltcoral Springs",
+              "price": 70000,
+              "img": "ww/saltcoral_springs.png"
+            },
+            {
+              "key": "the_lawless_zone",
+              "name": "The Lawless Zone",
+              "price": 70000,
+              "img": "ww/the_lawless_zone.png"
+            },
+            {
+              "key": "dust_plains",
+              "name": "Dust Plains",
+              "price": 70000,
+              "img": "ww/dust_plains.png"
+            },
+            {
+              "key": "sunken_deep",
+              "name": "Sunken Deep",
+              "price": 70000,
+              "img": "ww/sunken_deep.png"
+            },
+            {
+              "key": "abyssal_sands",
+              "name": "Abyssal Sands",
+              "price": 70000,
+              "img": "ww/abyssal_sands.png"
+            },
+            {
+              "key": "archspring_depths",
+              "name": "Archspring Depths",
+              "price": 70000,
+              "img": "ww/archspring_depths.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "huanglong",
+      "name": "Huanglong",
+      "emblem": "ww/Huanglong_Emblem.png",
+      "subRegions": [
+        {
+          "id": "mengzhou",
+          "name": "Mengzhou",
+          "emblem": "ww/Mengzhou_Emblem.png",
+          "areas": [
+            {
+              "key": "snexus_of_mengzhou",
+              "name": "S.Nexus of MengZhou",
+              "price": 100000,
+              "img": "ww/Simulacrum_Nexus_of_Mengzhou.png"
+            },
+            {
+              "key": "xuanfang_hold",
+              "name": "Xuanfang Hold",
+              "price": 60000,
+              "img": "ww/Xuanfang_Hold.png"
+            },
+            {
+              "key": "eastern_xuan_peaks",
+              "name": "Eastern Xuan Peaks",
+              "price": 70000,
+              "img": "ww/Eastern_Xuan_Peaks.png"
+            },
+            {
+              "key": "western_fang_peaks",
+              "name": "Western Fang Peaks",
+              "price": 70000,
+              "img": "ww/Western_Fang_Peaks.png"
+            },
+            {
+              "key": "southern_yuan_hills",
+              "name": "Southern Yuan Hills",
+              "price": 70000,
+              "img": "ww/Southern_Yuan_Hills.png"
+            }
+          ]
+        },
+        {
+          "id": "jinzhou",
+          "name": "Jinzhou",
+          "emblem": "ww/Huanglong_Emblem.png",
+          "areas": [
+            {
+              "key": "jinzhou",
+              "name": "Jinzhou",
+              "price": 40000,
+              "img": "ww/Jinzhou.png"
+            },
+            {
+              "key": "gorges_of_spirits",
+              "name": "Gorges Of Spirits",
+              "price": 50000,
+              "img": "ww/Gorges_of_Spirits.png"
+            },
+            {
+              "key": "central_plains",
+              "name": "Central Plains",
+              "price": 70000,
+              "img": "ww/Central_Plains.png"
+            },
+            {
+              "key": "desorock_highlands",
+              "name": "Desorock Highlands",
+              "price": 70000,
+              "img": "ww/Desorock_Highland.png"
+            },
+            {
+              "key": "port_city_of_guixu",
+              "name": "Port City Of Guixu",
+              "price": 70000,
+              "img": "ww/Port_City_of_Guixu.png"
+            },
+            {
+              "key": "tigers_maw_mine",
+              "name": "Tiger's Maw Mine",
+              "price": 50000,
+              "img": "ww/Tigers_maw_mine.png"
+            },
+            {
+              "key": "dim_forest",
+              "name": "Dim Forest",
+              "price": 70000,
+              "img": "ww/Giant_banyan.png"
+            },
+            {
+              "key": "whining_aixs_mire",
+              "name": "Whining Aix's Mire",
+              "price": 75000,
+              "img": "ww/Whining_Aix%2527s_Mire.png"
+            },
+            {
+              "key": "wumming_bay",
+              "name": "Wumming Bay",
+              "price": 50000,
+              "img": "ww/Wuming_Bay.png"
+            },
+            {
+              "key": "norfall_barrens",
+              "name": "Norfall Barrens",
+              "price": 50000,
+              "img": "ww/Crownless_statue.png"
+            },
+            {
+              "key": "mt_firmament",
+              "name": "MT. Firmament",
+              "price": 80000,
+              "img": "ww/Mt._Firmament.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "black-shores",
+      "name": "The Black Shores",
+      "emblem": "ww/The_Black_Shores_Emblem.png",
+      "subRegions": [
+        {
+          "id": "black-shores-main",
+          "name": "The Black Shores",
+          "emblem": "ww/The_Black_Shores_Emblem.png",
+          "areas": [
+            {
+              "key": "black_shores",
+              "name": "Black Shores",
+              "price": 60000,
+              "img": "ww/Black Shores Archipelago.png"
+            },
+            {
+              "key": "tethys_deep",
+              "name": "Tethys Deep",
+              "price": 60000,
+              "img": "ww/Tethys' Deep.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rinascita",
+      "name": "Rinascita",
+      "emblem": "ww/Rinascita_Emblem.png",
+      "subRegions": [
+        {
+          "id": "septimont",
+          "name": "Septimont",
+          "emblem": "ww/Septimont_Emblem.png",
+          "areas": [
+            {
+              "key": "septimont",
+              "name": "Septimont",
+              "price": 60000,
+              "img": "ww/Septimont.png"
+            },
+            {
+              "key": "sanguis_plateaus",
+              "name": "Sanguis Plateaus",
+              "price": 50000,
+              "img": "ww/Sanguis_Plateaus.png"
+            },
+            {
+              "key": "fabricatorium_of_deep",
+              "name": "Fabricatorium of Deep",
+              "price": 40000,
+              "img": "ww/Fabricatorium_of_the_Deep.png"
+            }
+          ]
+        },
+        {
+          "id": "ragunna",
+          "name": "Ragunna",
+          "emblem": "ww/Rinascita_Emblem.png",
+          "areas": [
+            {
+              "key": "ragunna_city",
+              "name": "Ragunna City",
+              "price": 15000,
+              "img": "ww/Ragunna_City.png"
+            },
+            {
+              "key": "whisperwind_haven",
+              "name": "Whisperwind Haven",
+              "price": 50000,
+              "img": "ww/Whisperwind_Haven.png"
+            },
+            {
+              "key": "hallowed_reach",
+              "name": "Hallowed Reach",
+              "price": 50000,
+              "img": "ww/Hallowed_Reach.png"
+            },
+            {
+              "key": "nimbus_sanctum",
+              "name": "Nimbus Sanctum",
+              "price": 60000,
+              "img": "ww/Nimbus_Sanctum.png"
+            },
+            {
+              "key": "penitents_end",
+              "name": "Penitent's End",
+              "price": 50000,
+              "img": "ww/Penitent%2527s_End.png"
+            },
+            {
+              "key": "fagaceae_peninsula",
+              "name": "Fagaceae Peninsula",
+              "price": 50000,
+              "img": "ww/Fagaceae_Peninsula.png"
+            },
+            {
+              "key": "thessaleo_fells",
+              "name": "Thessaleo Fells",
+              "price": 50000,
+              "img": "ww/Thessaleo_Fells.png"
+            },
+            {
+              "key": "averado_vault",
+              "name": "Averado Vault",
+              "price": 60000,
+              "img": "ww/Averardo_Vault.png"
+            },
+            {
+              "key": "vault_underground",
+              "name": "Vault Underground",
+              "price": 60000,
+              "img": "ww/Vault_Underground.png"
+            },
+            {
+              "key": "riccioli_islands",
+              "name": "Riccioli Islands",
+              "price": 50000,
+              "img": "ww/Riccioli_Islands.png"
+            },
+            {
+              "key": "beohr_waters",
+              "name": "Beohr Waters",
+              "price": 60000,
+              "img": "ww/Beohr_Waters.png"
+            },
+            {
+              "key": "avinoleum",
+              "name": "Avinoleum",
+              "price": 70000,
+              "img": "ww/Avinoleum.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roya-frostlands",
+      "name": "Roya Frostlands",
+      "emblem": "ww/Roya_Frostlands_Emblem.png",
+      "subRegions": [
+        {
+          "id": "dimmer-plains",
+          "name": "Dimmer Plains",
+          "emblem": "ww/Roya_Tribe_Emblem.png",
+          "areas": [
+            {
+              "key": "dimmr_deep",
+              "name": "Dimmr Deep",
+              "price": 60000,
+              "img": "ww/Dimmr_Deep.png"
+            },
+            {
+              "key": "silent_crag",
+              "name": "Silent Crag",
+              "price": 60000,
+              "img": "ww/Silent_Crag.png"
+            },
+            {
+              "key": "sealed_fissure",
+              "name": "Sealed Fissure",
+              "price": 60000,
+              "img": "ww/Sealed_Fissure.png"
+            },
+            {
+              "key": "solisia_landing",
+              "name": "Solisia Landing",
+              "price": 60000,
+              "img": "ww/Solisia_Landing.png"
+            }
+          ]
+        },
+        {
+          "id": "frostlands-surface",
+          "name": "Frostlands Surface",
+          "emblem": "ww/Roya_Frostlands_Emblem.png",
+          "areas": [
+            {
+              "key": "frostlands_transit_port",
+              "name": "Frostlands Transit Port",
+              "price": 60000,
+              "img": "ww/Frostlands_Transit_Port.png"
+            },
+            {
+              "key": "mount_gjallar",
+              "name": "Mount Gjallar",
+              "price": 60000,
+              "img": "ww/Mount_Gjallar.png"
+            },
+            {
+              "key": "starblind_crashsite",
+              "name": "Starblind Crashsite",
+              "price": 60000,
+              "img": "ww/Starblind_Crashsite.png"
+            },
+            {
+              "key": "upphaf_forest_ruins",
+              "name": "Upphaf Forest Ruins",
+              "price": 70000,
+              "img": "ww/Upphaf_Forest_Ruins.png"
+            },
+            {
+              "key": "tidelost_forest",
+              "name": "Tidelost Forest",
+              "price": 60000,
+              "img": "ww/Tidelost_Forest.png"
+            }
+          ]
+        },
+        {
+          "id": "lahai-roi",
+          "name": "Lahai-Roi",
+          "emblem": "ww/Spacetrek_Collective_Emblem.png",
+          "areas": [
+            {
+              "key": "startorch_academy",
+              "name": "Startorch Academy",
+              "price": 15000,
+              "img": "ww/Startorch_Academy.png"
+            },
+            {
+              "key": "starward_riseway",
+              "name": "Starward Riseway",
+              "price": 15000,
+              "img": "ww/Starward_Riseway.png"
+            },
+            {
+              "key": "fangspire_chasm",
+              "name": "Fangspire Chasm",
+              "price": 60000,
+              "img": "ww/Fangspire_Chasm.png"
+            },
+            {
+              "key": "bjartr_woods",
+              "name": "Bjartr Woods",
+              "price": 40000,
+              "img": "ww/Bjartr_Woods.png"
+            },
+            {
+              "key": "stagnant_run",
+              "name": "Stagnant Run",
+              "price": 50000,
+              "img": "ww/Stagnant_Run.png"
+            },
+            {
+              "key": "rebirth_uplands",
+              "name": "Rebirth Uplands",
+              "price": 50000,
+              "img": "ww/Rebirth_Uplands.png"
+            },
+            {
+              "key": "etching_plains",
+              "name": "Etching Plains",
+              "price": 60000,
+              "img": "ww/Etching_Plains.png"
+            },
+            {
+              "key": "mawburrow_desert",
+              "name": "Mawburrow Desert",
+              "price": 20000,
+              "img": "ww/Mawburrow_Desert.png"
+            },
+            {
+              "key": "giants_gaze",
+              "name": "Giant's Gaze",
+              "price": 40000,
+              "img": "ww/Giant%2527s_Gaze.png"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "normalGroups": [
+    {
+      "name": "JINZHOU",
+      "icon": "fa-solid fa-compass",
+      "keys": [
+        "gorges_of_spirits",
+        "jinzhou",
+        "central_plains",
+        "desorock_highlands",
+        "port_city_of_guixu",
+        "dim_forest",
+        "wumming_bay",
+        "norfall_barrens",
+        "whining_aixs_mire",
+        "tigers_maw_mine",
+        "mt_firmament"
+      ]
+    },
+    {
+      "name": "THE BLACK SHORES",
+      "icon": "fa-solid fa-water",
+      "keys": [
+        "black_shores",
+        "tethys_deep"
+      ]
+    },
+    {
+      "name": "RINASCITA",
+      "icon": "fa-solid fa-feather",
+      "keys": [
+        "ragunna_city",
+        "averado_vault",
+        "penitents_end",
+        "whisperwind_haven",
+        "nimbus_sanctum",
+        "fagaceae_peninsula",
+        "thessaleo_fells",
+        "riccioli_islands",
+        "vault_underground",
+        "avinoleum",
+        "beohr_waters",
+        "septimont",
+        "fabricatorium_of_deep",
+        "sanguis_plateaus",
+        "hallowed_reach"
+      ]
+    },
+    {
+      "name": "ROYA FROSTLANDS",
+      "icon": "fa-regular fa-snowflake",
+      "keys": [
+        "frostlands_transit_port",
+        "mount_gjallar",
+        "starblind_crashsite",
+        "upphaf_forest_ruins",
+        "tidelost_forest",
+        "etching_plains",
+        "startorch_academy",
+        "starward_riseway",
+        "fangspire_chasm",
+        "bjartr_woods",
+        "stagnant_run",
+        "rebirth_uplands",
+        "mawburrow_desert",
+        "giants_gaze",
+        "solisia_landing",
+        "sealed_fissure",
+        "silent_crag",
+        "dimmr_deep"
+      ]
+    },
+    {
+      "name": "MENGZHOU",
+      "icon": "fa-solid fa-mountain-sun",
+      "keys": [
+        "xuanfang_hold",
+        "western_fang_peaks",
+        "southern_yuan_hills",
+        "eastern_xuan_peaks",
+        "snexus_of_mengzhou"
+      ]
+    },
+    {
+      "name": "NEW FEDERATION · SIERRA BUFFALO",
+      "icon": "fa-solid fa-mountain-sun",
+      "keys": [
+        "south_sierra_buffalo",
+        "saltcoral_springs",
+        "the_lawless_zone",
+        "dust_plains",
+        "sunken_deep",
+        "abyssal_sands",
+        "archspring_depths"
+      ]
+    }
+  ]
+}
