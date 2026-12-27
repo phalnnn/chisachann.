@@ -2811,7 +2811,41 @@
     let currentMapMode = 'normal'; // 'normal' hoặc 'visual'
 
     /* CHUYỂN ĐỔI VIEW (SPA) */
+    // BAO_BEII_WEB_STUDIO_V3
+    const beiiSettings={maintenance:false,mascotSpeed:1.2,mascotInterval:10000,mascotDuration:3000};
+    function beiiNotice(container, text, id) {
+      if(!container)return;
+      let el=document.getElementById(id);
+      if(!el){el=document.createElement('div');el.id=id;el.style.cssText='padding:12px;margin:12px 0;border:1px solid #e9a8bf;border-radius:12px;background:#24212c;color:#f4d6e5;white-space:pre-wrap;overflow-wrap:anywhere;';container.prepend(el);}
+      el.textContent=text;el.hidden=!text;
+    }
+    async function loadBeiiSettings(){
+      const res=await fetch('data/site.json',{cache:'no-store'});if(!res.ok)throw Error('site.json');
+      const d=await res.json();if(d.version!==1)throw Error('version');
+      const imageOK=v=>typeof v==='string'&&/^ww\/[A-Za-z0-9 _%'.-]+\.(png|jpe?g|webp)$/i.test(v)&&!v.includes('..');
+      const selectors={avatar:'.avatar-wrapper img',banner:'#bannerImg',mascot:'#mascot img'};
+      for(const [k,selector] of Object.entries(selectors)){const el=document.querySelector(selector);const value=d.assets?.[k];if(el&&imageOK(value))el.src=value;}
+      const bio=document.querySelector('.bio');if(bio&&typeof d.bio==='string')bio.textContent=d.bio;
+      const hosts={tiktok:['www.tiktok.com','tiktok.com'],discord:['discord.gg','discord.com'],youtube:['youtube.com','www.youtube.com','youtu.be']};
+      for(const [k,list] of Object.entries(hosts)){
+        try{const u=new URL(d.links?.[k]);const el=document.querySelector('.btn-'+k);if(el&&u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&list.includes(u.hostname))el.href=u.href;}catch{}
+      }
+      if(typeof d.announcement==='string'){
+        beiiNotice(document.querySelector('.social-links'),d.announcement,'beiiAnnouncementProfile');
+        beiiNotice(document.querySelector('#normalMapSelector')?.parentElement,d.announcement,'beiiAnnouncementService');
+      }
+      beiiSettings.maintenance=d.maintenance===true;
+      if(beiiSettings.maintenance){
+        beiiNotice(document.querySelector('.social-links'),'Website đang bảo trì. Tạm ngừng mở dịch vụ.','beiiMaintenance');
+        document.querySelectorAll('.btn-open-service,.btn-ciu-acc').forEach(b=>{b.disabled=true;b.title='Đang bảo trì';});
+        if(document.getElementById('viewService')?.classList.contains('active')||document.getElementById('viewCiuAcc')?.classList.contains('active'))switchView('profile');
+      }
+      if(Number.isFinite(d.mascotSpeed)&&d.mascotSpeed>=0.2&&d.mascotSpeed<=4)speed=d.mascotSpeed;
+      if(Number.isInteger(d.mascotInterval)&&d.mascotInterval>=3000&&d.mascotInterval<=120000&&Number.isInteger(d.mascotDuration)&&d.mascotDuration>=1000&&d.mascotDuration<=15000&&d.mascotDuration<d.mascotInterval){beiiSettings.mascotInterval=d.mascotInterval;beiiSettings.mascotDuration=d.mascotDuration;}
+    }
     function switchView(viewName) {
+      if(beiiSettings.maintenance&&(viewName==='service'||viewName==='ciuAcc'))return;
+
       const viewProfile = document.getElementById('viewProfile');
       const viewService = document.getElementById('viewService');
       const viewCiuAcc = document.getElementById('viewCiuAcc');
@@ -2903,7 +2937,7 @@
         heading.append(icon,document.createTextNode(' '+group.name));
         const grid=document.createElement('div'); grid.className='map-grid';
         for(const key of group.keys) {
-          const a=map.get(key); if(!a)throw Error('Thiếu map '+key);
+          const a=map.get(key); if(!a)throw Error('Thiếu map '+key); if(a.hidden===true)continue;
           const label=document.createElement('label'); label.className='map-item';
           label.innerHTML='<div class="map-info"><input type="checkbox" class="map-cb"><div class="neon-checkbox"><i class="fa-solid fa-check"></i></div><span class="map-name"></span></div><span class="map-price"></span>';
           const input=label.querySelector('input');
@@ -2912,12 +2946,12 @@
           label.querySelector('.map-price').textContent=(a.price/1000)+'k';
           grid.append(label);
         }
-        fragment.append(heading,grid);
+        if(grid.childElementCount)fragment.append(heading,grid);
       }
       const listed=d.normalGroups.flatMap(g=>g.keys);
       if(listed.length!==map.size||new Set(listed).size!==map.size)throw Error('Nhóm map không đồng bộ');
       document.getElementById('normalMapSelector').replaceChildren(fragment);
-      VISUAL_REGIONS_DATA=d.regions;
+      VISUAL_REGIONS_DATA=d.regions.map(r=>({...r,subRegions:r.subRegions.map(s=>({...s,areas:s.areas.filter(a=>a.hidden!==true)}))}));
       vmsActiveRegionIdx=0;vmsActiveSubIdx=0;
       checkboxes=document.querySelectorAll('.map-cb');
       renderVisualAll();updateQR();
@@ -3506,22 +3540,19 @@
     let mascotMessageIndex = 0;
 
     function initMascotMessages() {
-      setTimeout(() => {
-        if (!isPaused) mascotBubble.classList.remove('show');
-      }, 3000);
-
-      setInterval(() => {
-        if (!isPaused) {
-          mascotBubble.textContent = mascotMessages[mascotMessageIndex];
-          mascotMessageIndex = (mascotMessageIndex + 1) % mascotMessages.length;
+      setTimeout(()=>{if(!isPaused)mascotBubble.classList.remove('show');},beiiSettings.mascotDuration);
+      const tick=()=>{
+        if(!isPaused){
+          mascotBubble.textContent=mascotMessages[mascotMessageIndex%mascotMessages.length];
+          mascotMessageIndex=(mascotMessageIndex+1)%mascotMessages.length;
           mascotBubble.classList.add('show');
-          setTimeout(() => {
-            if (!isPaused) mascotBubble.classList.remove('show');
-          }, 3000);
+          setTimeout(()=>{if(!isPaused)mascotBubble.classList.remove('show');},beiiSettings.mascotDuration);
         }
-      }, 10000);
+        setTimeout(tick,beiiSettings.mascotInterval);
+      };
+      setTimeout(tick,beiiSettings.mascotInterval);
     }
-    initMascotMessages();
+    loadBeiiSettings().catch(()=>{}).finally(initMascotMessages);
 
     function createRedTrail(x, y) {
       const now = performance.now();
