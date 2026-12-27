@@ -5,7 +5,7 @@
   "bio": null,
   "announcement": "",
   "maintenance": false,
-  "mascotSpeed": 1.2,
+  "mascotSpeed": 1.3,
   "mascotInterval": 10000,
   "mascotDuration": 3000
 }
