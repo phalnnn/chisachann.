@@ -2275,6 +2275,66 @@
       text-align: center;
     }
   </style>
+<!-- SITE_MOBILE_TOTAL_V1: styles -->
+<style id="site-mobile-total-style">
+/* Only a new fixed total summary. Existing desktop styling is untouched. */
+#siteFixedTotal[hidden]{display:none!important}
+#siteFixedTotal{
+  --fixed-accent:#fe2c55;position:fixed;z-index:90;left:50%;transform:translateX(-50%);
+  bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  width:min(540px,calc(100% - 24px));box-sizing:border-box;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:11px 15px;background:rgba(10,10,14,.96);color:#fff;
+  border:1px solid var(--fixed-accent);border-radius:15px;
+  box-shadow:0 6px 26px #0009,0 0 12px #fe2c552c;
+  font-family:inherit;
+}
+body:has(#visualMapSelector.active) #siteFixedTotal{--fixed-accent:#e6c675;box-shadow:0 6px 26px #0009,0 0 12px #e6c67526}
+#siteFixedTotal .fixed-summary{min-width:0;display:grid;gap:3px}
+#siteFixedTotal .fixed-count{font-size:.75rem;color:#b0b0b8}
+#siteFixedTotal .fixed-value{font-size:1.25rem;font-weight:800;line-height:1.2;color:var(--fixed-accent);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#siteFixedTotal .fixed-details{font:inherit;font-size:.8rem;font-weight:700;border:1px solid var(--fixed-accent);border-radius:9px;background:transparent;color:var(--fixed-accent);padding:10px 13px;min-height:42px;cursor:pointer;flex-shrink:0}
+#siteFixedTotal .fixed-details:focus-visible{outline:2px solid var(--fixed-accent);outline-offset:2px}
+body.site-fixed-total-visible{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+body.site-fixed-total-visible #mascot{bottom:calc(94px + env(safe-area-inset-bottom,0px))}
+@media(max-width:760px){
+  /* Responsive sizing only; preserve the existing colors, artwork, icons and groups. */
+  body:has(#viewService.active){padding-left:9px;padding-right:9px;padding-top:14px}
+  #viewService .card{padding:18px 12px}
+  #viewService .card-border-wrapper{border-radius:23px}
+  #viewService .card{border-radius:21px}
+  #viewService .mode-switcher-bar{padding:9px;gap:8px}
+  #viewService .mode-tabs{gap:6px;min-width:0;max-width:100%;flex-wrap:wrap}
+  #viewService .mode-tab-btn,#viewService .btn-clear-all{min-height:42px;padding:8px 10px;white-space:normal;text-align:center}
+  #viewService .vms-workspace{grid-template-columns:minmax(0,1fr);min-height:0}
+  #viewService .vms-sidebar{min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+  #viewService .vms-region-btn{min-height:52px;flex-shrink:0}
+  #viewService .vms-top-bar{flex-wrap:wrap;gap:7px;padding:12px}
+  #viewService .vms-content{padding:10px}
+  #viewService .vms-sub-tabs{gap:6px}
+  #viewService .vms-sub-tab-btn{min-height:38px;max-width:100%}
+  #viewService .vms-cards-scroll{max-height:none;overflow:visible;padding-right:0}
+  #viewService .vms-cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #viewService .vms-area-card{min-height:106px}
+  #viewService .vms-area-footer{padding:7px;gap:4px}
+  #viewService .vms-area-title{min-width:0;overflow-wrap:anywhere;font-size:.76rem}
+  #viewService .vms-area-price{font-size:.74rem;padding:2px 5px}
+  #viewService .map-item{min-height:44px;min-width:0}
+  #viewService .map-name{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+  #viewService .map-info{min-width:0}
+  #viewService .total-row-main,#viewService .total-row-sub{gap:8px;flex-wrap:wrap}
+}
+@media(max-width:479px){
+  #viewService .mode-tabs{width:100%}
+  #viewService .mode-tab-btn{flex:1 1 120px;justify-content:center;font-size:.78rem}
+  #viewService .map-grid{grid-template-columns:minmax(0,1fr)}
+  #siteFixedTotal{padding:10px 12px;gap:8px}
+  #siteFixedTotal .fixed-value{font-size:1.15rem}
+}
+@media(max-width:350px){
+  #viewService .vms-cards-grid{grid-template-columns:minmax(0,1fr)}
+}
+</style>
 </head>
 <body>
 
@@ -4137,5 +4197,49 @@
       });
     }
   </script>
+<!-- SITE_MOBILE_TOTAL_V1: summary -->
+<aside id="siteFixedTotal" aria-label="Tổng tiền đã chọn" hidden>
+  <div class="fixed-summary"><span class="fixed-count" id="siteFixedCount">0 mục đã chọn</span><strong class="fixed-value" id="siteFixedValue" aria-live="polite" aria-atomic="true">0đ</strong></div>
+  <button type="button" class="fixed-details" id="siteFixedDetails">Xem chi tiết ›</button>
+</aside>
+<script id="site-mobile-total-script">
+(function(){
+  'use strict';
+  const service=document.getElementById('viewService');
+  const sourceTotal=document.getElementById('totalDisplay');
+  const sourceCount=document.getElementById('selectedCountDisplay');
+  const dock=document.getElementById('siteFixedTotal');
+  const value=document.getElementById('siteFixedValue');
+  const count=document.getElementById('siteFixedCount');
+  const details=document.getElementById('siteFixedDetails');
+  if(!service||!sourceTotal||!sourceCount||!dock||!value||!count||!details)return;
+  // Read the website's existing calculated selection. Never change the checkout or data.
+  function sync(){
+    const amount=sourceTotal.textContent.trim();
+    const label=sourceCount.textContent.trim();
+    const selected=Number((label.match(/\d+/)||['0'])[0]);
+    if(value.textContent!==amount)value.textContent=amount;
+    if(count.textContent!==label)count.textContent=label;
+    const focused=document.activeElement;
+    const typing=service.contains(focused)&&focused.matches('input:not([type="checkbox"]):not([type="radio"]),textarea,[contenteditable="true"]');
+    const show=service.classList.contains('active')&&selected>0&&!document.querySelector('.modal-overlay.active')&&!typing;
+    dock.hidden=!show;
+    document.body.classList.toggle('site-fixed-total-visible',show);
+  }
+  const observer=new MutationObserver(sync);
+  const textOptions={childList:true,characterData:true,subtree:true};
+  observer.observe(sourceTotal,textOptions);observer.observe(sourceCount,textOptions);
+  observer.observe(service,{attributes:true,attributeFilter:['class']});
+  for(const modal of document.querySelectorAll('.modal-overlay')) observer.observe(modal,{attributes:true,attributeFilter:['class']});
+  document.addEventListener('focusin',sync);
+  document.addEventListener('focusout',()=>requestAnimationFrame(sync));
+  details.addEventListener('click',()=>{
+    const button=service.querySelector('.btn-view-selected');
+    if(button)button.click();
+    else sourceTotal.scrollIntoView({block:'center'});
+  });
+  sync();
+})();
+</script>
 </body>
 </html>
