@@ -2335,6 +2335,71 @@ body.site-fixed-total-visible #mascot{bottom:calc(94px + env(safe-area-inset-bot
   #viewService .vms-cards-grid{grid-template-columns:minmax(0,1fr)}
 }
 </style>
+
+<style id="custom-website-section-style">
+#viewCustomSection.active{display:block;width:100%}
+.wcs-button{color:var(--wcs-accent);border:1px solid var(--wcs-accent);background:color-mix(in srgb,var(--wcs-accent) 9%,#18151b);box-shadow:0 0 10px color-mix(in srgb,var(--wcs-accent) 25%,transparent)}
+.wcs-button:hover{filter:brightness(1.18)}
+.wcs-page{background:rgba(18,17,24,.94);padding:clamp(14px,3vw,26px);border-radius:18px;border:1px solid var(--wcs-accent);color:#fff;box-shadow:0 0 18px color-mix(in srgb,var(--wcs-accent) 20%,transparent)}
+.wcs-page h2,.wcs-page h3{text-align:left;line-height:1.35;color:var(--wcs-accent);margin:0 0 14px;overflow-wrap:anywhere}
+.wcs-page p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;margin:0 0 12px}
+.wcs-page section{margin:18px 0;min-width:0}
+.wcs-banner{width:100%;max-height:420px;object-fit:cover;border-radius:12px;display:block}
+.wcs-list{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.wcs-item{position:relative;display:flex;gap:8px;align-items:center;min-width:0;cursor:pointer;padding:12px;border:1px solid #ffffff24;border-radius:12px;background:#ffffff08;color:#fff}
+.wcs-item:has(input:checked){border-color:var(--wcs-accent);background:#ffffff13}
+.wcs-item input{flex:0 0 auto;width:19px;height:19px;accent-color:var(--wcs-accent)}
+.wcs-item span{overflow-wrap:anywhere}
+.wcs-item strong{margin-left:auto;white-space:nowrap}
+.wcs-map{flex-direction:column;align-items:stretch;padding:0;overflow:hidden}
+.wcs-map input{position:absolute;top:10px;left:10px;z-index:1}
+.wcs-map img{width:100%;height:122px;object-fit:cover;background:#211d28}
+.wcs-map .wcs-map-label{display:flex;align-items:center;gap:8px;padding:10px;font-size:.86rem}
+.wcs-select{display:block;width:100%;padding:12px;color:#fff;background:#211d28;border:1px solid #ffffff30;border-radius:10px;margin-bottom:10px}
+.wcs-total{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border:1px solid var(--wcs-accent);border-radius:12px;background:#151219;box-shadow:0 4px 18px #0008;margin-top:16px}
+.wcs-total strong{color:var(--wcs-accent);font-size:1.15rem;white-space:nowrap}
+.wcs-qr{text-align:center}
+.wcs-qr img{display:block;margin:12px auto;width:min(100%,280px);height:auto;border-radius:10px;background:#fff}
+.wcs-page a.wcs-contact{display:block;text-align:center;text-decoration:none;color:var(--wcs-accent);border:1px solid var(--wcs-accent);padding:13px;border-radius:10px}
+@media(max-width:480px){.wcs-page{padding:12px}.wcs-list{gap:8px}.wcs-map img{height:130px}.wcs-total{font-size:.9rem}.wcs-total strong{font-size:1rem}.wcs-button{padding:13px 10px}}
+</style>
+
+<style id="mobile-map-spacing-v1">
+/* MOBILE_MAP_SPACING_V1: only the visual map grid on mobile */
+@media (max-width: 760px) {
+  .vms-content,
+  .vms-cards-scroll {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  #vms-cards-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    align-items: stretch;
+  }
+
+  #vms-cards-grid > .vms-area-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    justify-self: stretch !important;
+  }
+
+  #vms-cards-grid .vms-area-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+</style>
 </head>
 <body>
 
@@ -4240,6 +4305,108 @@ body.site-fixed-total-visible #mascot{bottom:calc(94px + env(safe-area-inset-bot
   });
   sync();
 })();
+</script>
+
+<script id="custom-website-section-init">
+
+(() => {
+ 'use strict';
+ /* WEBSITE_CUSTOM_SECTIONS_V1 */
+ const palette={pink:'#f56ba9',red:'#ff456a',gold:'#efd18a',blue:'#6cbbff',purple:'#be9bff'};
+ const features=['description','banner','services','maps','qr','contact'];
+ const ico=['🎮','💗','🗺️','⭐','🎁','📋','✨','💎','📌'];
+ const imageOK=x=>typeof x==='string'&&/^ww\/[A-Za-z0-9 _%'.-]+\.(png|jpe?g|webp)$/i.test(x)&&!x.includes('..');
+ const money=x=>Number(x).toLocaleString('vi-VN')+'đ';
+ const priceOK=x=>Number.isSafeInteger(x)&&x>=0&&x<=100000000;
+ const url=x=>x.split('/').map(encodeURIComponent).join('/');
+ const node=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
+ const sectionOK=x=>x&&/^section_[a-f0-9]{16}$/.test(x.id)&&typeof x.name==='string'&&x.name.length>0&&x.name.length<=70&&typeof x.description==='string'&&x.description.length<=700&&Object.hasOwn(palette,x.color)&&ico.includes(x.icon)&&typeof x.hidden==='boolean'&&Array.isArray(x.features)&&x.features.every(k=>features.includes(k))&&(x.banner===null||imageOK(x.banner))&&Array.isArray(x.services)&&x.services.length<=25&&x.services.every(y=>y&&typeof y.name==='string'&&y.name.length<=100&&priceOK(y.price));
+ async function load(file){const r=await fetch(file,{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('Không tải được dữ liệu');return r.json();}
+ const root=document.getElementById('mainContainer'),home=document.getElementById('viewProfile'),links=home?.querySelector('.social-links');
+ if(!root||!links)return;
+ const view=node('div','page-view');view.id='viewCustomSection';root.append(view);
+ let generation=0;
+ function close(){generation++;view.classList.remove('active');view.replaceChildren();if(typeof switchView==='function')switchView('profile');else home.classList.add('active');}
+ function block(page,title){const sec=node('section');sec.append(node('h3','',title));page.append(sec);return sec;}
+ function image(src,cls,alt){const img=node('img',cls);img.src=url(src);img.alt=alt;img.loading='lazy';img.addEventListener('error',()=>img.remove());return img;}
+ function discordURL(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&['discord.gg','discord.com'].includes(u.hostname)?u.href:null;}catch{return null;}}
+ async function open(x,site){
+   const epoch=++generation;
+   root.querySelectorAll('.page-view').forEach(n=>n.classList.remove('active'));
+   root.classList.remove('wide-mode');view.replaceChildren();view.classList.add('active');
+   const nav=node('div','nav-bar'),back=node('button','btn-back-home','← Quay lại Profile');back.type='button';back.addEventListener('click',close);nav.append(back);view.append(nav);
+   const page=node('div','wcs-page');page.style.setProperty('--wcs-accent',palette[x.color]);page.append(node('h2','',x.icon+' '+x.name));view.append(page);
+   window.scrollTo({top:0,behavior:'auto'});
+   if(site.maintenance){page.append(node('p','','Website đang bảo trì. Vui lòng quay lại sau.'));return;}
+   const has=k=>x.features.includes(k);
+   if(has('banner')&&x.banner)page.append(image(x.banner,'wcs-banner',x.name));
+   if(has('description')&&x.description)page.append(node('p','',x.description));
+   const selected=new Map();
+   let total=0,qrRefresh=()=>{};
+   const totalBar=node('div','wcs-total'),count=node('span','','0 mục đã chọn'),amount=node('strong','','0đ');
+   totalBar.append(count,amount);
+   function recalc(){total=Array.from(selected.values()).reduce((a,b)=>a+b,0);count.textContent=selected.size+' mục đã chọn';amount.textContent=money(total);qrRefresh();}
+   function item(list,key,name,price,src){
+     const label=node('label','wcs-item'+(src?' wcs-map':'')),check=node('input');check.type='checkbox';check.checked=selected.has(key);
+     check.setAttribute('aria-label',name+' - '+money(price));label.append(check);
+     const text=node('span','',name),p=node('strong','',money(price));
+     if(src){label.append(image(src,'',name));const line=node('span','wcs-map-label');line.append(text,p);label.append(line);}
+     else label.append(text,p);
+     check.addEventListener('change',()=>{if(check.checked)selected.set(key,price);else selected.delete(key);recalc();});list.append(label);
+   }
+   if(has('services')){
+     const sec=block(page,'Dịch vụ & bảng giá'),list=node('div','wcs-list');sec.append(list);
+     x.services.forEach((v,i)=>item(list,'service:'+i,v.name,v.price,null));
+     if(!x.services.length)sec.append(node('p','','Danh sách dịch vụ đang được cập nhật.'));
+   }
+   if(has('maps')){
+     const sec=block(page,'Chọn map'),msg=node('p','','Đang tải danh sách map…');sec.append(msg);
+     load('data/maps.json').then(d=>{
+       if(epoch!==generation)return;
+       if(d.version!==1||!Array.isArray(d.regions))throw Error('Dữ liệu map không hợp lệ');
+       const groups=d.regions.flatMap(r=>(Array.isArray(r.subRegions)?r.subRegions:[]).filter(s=>Array.isArray(s.areas)).map(s=>({name:r.name+' · '+s.name,areas:s.areas.filter(a=>a&&!a.hidden&&typeof a.name==='string'&&typeof a.key==='string'&&priceOK(a.price)&&imageOK(a.img))}))).filter(g=>g.areas.length);
+       msg.remove();if(!groups.length){sec.append(node('p','','Chưa có map.'));return;}
+       const select=node('select','wcs-select'),list=node('div','wcs-list');select.setAttribute('aria-label','Chọn khu vực');sec.append(select,list);
+       groups.forEach((g,i)=>{const opt=node('option','',g.name);opt.value=String(i);select.append(opt);});
+       function render(){list.replaceChildren();for(const a of groups[Number(select.value)]?.areas||[])item(list,'map:'+a.key,a.name,a.price,a.img);}
+       select.addEventListener('change',render);render();
+     }).catch(()=>{if(epoch===generation)msg.textContent='Không tải được map. Vui lòng tải lại trang.';});
+   }
+   if(has('qr')){
+     const sec=block(page,'Mã QR thanh toán'),wrap=node('div','wcs-qr'),msg=node('p'),img=node('img');img.alt='Mã QR thanh toán';img.hidden=true;img.style.display='none';wrap.append(msg,img);sec.append(wrap);
+     const q=site.paymentQr;
+     let last='';
+     function refresh(){
+       let src='',notice='';
+       if(!q||!['auto','fixed'].includes(q.mode))notice='Chưa cấu hình QR thanh toán chung.';
+       else if(total<=0)notice='Hãy chọn dịch vụ hoặc map để hiển thị số tiền.';
+       else if(q.mode==='fixed'&&imageOK(q.fixedImage)){src=url(q.fixedImage);notice='QR cố định. Kiểm tra người nhận và nhập đúng '+money(total)+'. Không dùng QR nếu số tiền trên QR khác.';}
+       else if(q.mode==='auto'&&q.auto&&/^[A-Za-z0-9]{2,15}$/.test(q.auto.bankId)&&/^\d{6,25}$/.test(q.auto.accountNo)&&typeof q.auto.accountName==='string'&&/^[- .\p{L}\p{M}\p{N}]+$/u.test(q.auto.accountName)){
+         const a=q.auto;src='https://img.vietqr.io/image/'+encodeURIComponent(a.bankId)+'-'+encodeURIComponent(a.accountNo)+'-compact2.png?'+new URLSearchParams({amount:String(total),accountName:a.accountName});
+         notice='Số tiền: '+money(total)+'. Kiểm tra người nhận trước khi thanh toán.';
+       }else notice='Cấu hình QR chưa hợp lệ.';
+       msg.textContent=notice;
+       if(src===last)return;last=src;img.style.display='none';img.hidden=true;img.removeAttribute('src');
+       if(src){img.onload=()=>{if(last===src){img.hidden=false;img.style.display='block';}};img.onerror=()=>{if(last===src){img.hidden=true;img.style.display='none';msg.textContent='Không tải được QR. Vui lòng chưa chuyển khoản.';}};img.src=src;}
+     }
+     qrRefresh=refresh;refresh();
+   }
+   if(has('contact')){
+     const sec=block(page,'Liên hệ'),href=discordURL(site.links?.discord);
+     if(href){const a=node('a','wcs-contact','Tham gia server Discord');a.href=href;a.target='_blank';a.rel='noopener noreferrer';sec.append(a);}
+     else sec.append(node('p','','Chưa có liên kết Discord.'));
+   }
+   if(has('services')||has('maps'))page.append(totalBar);
+ }
+ load('data/site.json').then(site=>{
+   if(site.version!==1||!Array.isArray(site.sections))return;
+   for(const x of site.sections.slice(0,20)){
+     if(!sectionOK(x)||x.hidden)continue;
+     const b=node('button','btn-link wcs-button');b.type='button';b.style.setProperty('--wcs-accent',palette[x.color]);b.textContent=x.icon+'  '+x.name+'  →';b.addEventListener('click',()=>open(x,site));links.append(b);
+   }
+ }).catch(()=>{console.warn('Không tải được mục website tùy chỉnh. Các mục gốc giữ nguyên.');});
+})();
+
 </script>
 </body>
 </html>
