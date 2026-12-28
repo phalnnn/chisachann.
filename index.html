@@ -3298,6 +3298,123 @@ body.site-fixed-total-visible #mascot{bottom:calc(94px + env(safe-area-inset-bot
       renderVisualCards();
     }
 
+
+    /* WEBSITE_MANAGED_QR_V1 — no layout or map changes */
+    let managedPaymentState='loading', managedPaymentQr=null;
+    const mpImageOK=v=>typeof v==='string'&&/^ww\/[A-Za-z0-9 _%'.-]+\.(png|jpe?g|webp)$/i.test(v)&&!v.includes('..');
+    const mpAutoOK=a=>a&&typeof a==='object'&&!Array.isArray(a)&&/^[A-Za-z0-9]{2,15}$/.test(a.bankId)&&typeof a.bankId==='string'&&typeof a.accountNo==='string'&&/^\d{6,25}$/.test(a.accountNo)&&typeof a.accountName==='string'&&a.accountName.trim()===a.accountName&&a.accountName.length>=2&&a.accountName.length<=80&&/^[- .\p{L}\p{M}\p{N}]+$/u.test(a.accountName);
+    function mpConfigOK(q){
+      return q&&typeof q==='object'&&!Array.isArray(q)&&Object.keys(q).every(k=>['mode','auto','fixedImage','fixedRecipient'].includes(k))&&
+        ['auto','fixed'].includes(q.mode)&&(q.auto===undefined||mpAutoOK(q.auto))&&(q.fixedImage===undefined||mpImageOK(q.fixedImage))&&(q.fixedRecipient===undefined||mpRecipientOK(q.fixedRecipient))&&
+        (q.mode==='auto'?mpAutoOK(q.auto):mpImageOK(q.fixedImage));
+    }
+    /* WEBSITE_QR_RECIPIENT_V2 */
+    const mpBankNameOK=v=>typeof v==='string'&&v.trim()===v&&v.length>=2&&v.length<=80&&/^[- .&()\p{L}\p{M}\p{N}]+$/u.test(v);
+    const mpRecipientOK=r=>r&&typeof r==='object'&&!Array.isArray(r)&&Object.keys(r).every(k=>['bankName','accountNo','accountName'].includes(k))&&mpBankNameOK(r.bankName)&&typeof r.accountNo==='string'&&/^\d{6,25}$/.test(r.accountNo)&&typeof r.accountName==='string'&&r.accountName.trim()===r.accountName&&r.accountName.length>=2&&r.accountName.length<=80&&/^[- .\p{L}\p{M}\p{N}]+$/u.test(r.accountName);
+    const mpDonateOK=d=>d&&typeof d==='object'&&!Array.isArray(d)&&Object.keys(d).every(k=>['recipient','fixedImage'].includes(k))&&mpImageOK(d.fixedImage)&&mpRecipientOK(d.recipient);
+    function mpRecipient(q){return q?.mode==='fixed'?q.fixedRecipient:q?.mode==='auto'&&q.auto?{bankName:q.auto.bankId,accountNo:q.auto.accountNo,accountName:q.auto.accountName}:null;}
+    async function mpCopyNumber(btn,value){
+      if(!/^\d{6,25}$/.test(value)||btn.disabled||btn.dataset.copying)return;btn.dataset.copying='1';
+      try{
+        if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(value);
+        else{
+          const ta=document.createElement('textarea');ta.value=value;document.body.append(ta);
+          try{ta.select();if(!document.execCommand('copy'))throw Error('copy');}finally{ta.remove();}
+        }
+        const old=btn.innerHTML;btn.textContent='Đã chép!';setTimeout(()=>{btn.innerHTML=old;delete btn.dataset.copying;},1800);
+      }catch{delete btn.dataset.copying;if(typeof showToast==='function')showToast('Không sao chép được. Vui lòng sao chép thủ công.','error');}
+    }
+    function mpRenderRecipient(section,r){
+      let box=section.querySelector('.managed-payment-recipient');
+      if(!mpRecipientOK(r)){if(box)box.remove();return;}
+      if(!box){
+        box=document.createElement('div');box.className='bank-details managed-payment-recipient';box.style.marginTop='12px';
+        const rows=['Ngân hàng: ','Số TK: ','Tên tài khoản: '];
+        for(const [i,label] of rows.entries()){
+          const row=document.createElement('div');row.append(document.createTextNode(label));const val=document.createElement('strong');row.append(val);
+          if(i===1){
+            row.className='stk-copy-box';const btn=document.createElement('button');btn.type='button';btn.className='btn-copy-stk';btn.textContent='Copy';btn.addEventListener('click',()=>mpCopyNumber(btn,val.textContent));row.append(btn);
+          }
+          box.append(row);
+        }
+        section.append(box);
+      }
+      const values=box.querySelectorAll('strong');values[0].textContent=r.bankName;values[1].textContent=r.accountNo;values[2].textContent=r.accountName;
+    }
+    function mpApplyDonate(q,ready,loading=false){
+      const img=document.getElementById('donateQrImg'),box=img?.closest('.donate-box'),info=box?.querySelector('.bank-details'),copy=info?.querySelector('.btn-copy-stk'),download=box?.querySelector('.btn-download-qr');
+      if(!img||!info)return;
+      let notice=box.querySelector('.managed-donate-notice');
+      if(!notice){notice=document.createElement('p');notice.className='managed-donate-notice';notice.style.cssText='font-size:.86rem;margin:8px 0;';box.append(notice);}
+      const unavailable=msg=>{img.style.display='none';info.style.display='none';if(copy)copy.disabled=true;if(download)download.disabled=true;notice.textContent=msg;};
+      const available=()=>{img.style.display='';info.style.display='';if(copy)copy.disabled=false;if(download)download.disabled=false;notice.textContent='';};
+      if(!ready){unavailable(loading?'Đang tải thông tin QR Donate…':'Không tải được thông tin QR Donate. Vui lòng tải lại trang và chưa chuyển khoản.');return;}
+      if(!q){available();return;}
+      if(!mpDonateOK(q)){unavailable('Cấu hình QR Donate không hợp lệ.');return;}
+      unavailable('Đang tải ảnh QR Donate…');
+      const values=info.querySelectorAll('strong');if(values.length!==3){unavailable('Không nhận diện được thông tin QR Donate.');return;}
+      values[0].textContent=q.recipient.bankName;values[1].textContent=q.recipient.accountNo;values[2].textContent=q.recipient.accountName;
+      // Never fall back to a previous recipient's QR if this image fails.
+      img.removeAttribute('onerror');img.alt='Mã QR Donate';
+      img.onload=available;img.onerror=()=>unavailable('Không tải được mã QR Donate. Vui lòng chưa chuyển khoản.');
+      img.src=q.fixedImage.split('/').map(encodeURIComponent).join('/');
+    }
+    function mpTitle(section,text){
+      const title=section.querySelector('.qr-title');if(!title)return;
+      const node=Array.from(title.childNodes).find(n=>n.nodeType===3&&n.textContent.trim());
+      if(node)node.textContent=' '+text;else title.append(document.createTextNode(' '+text));
+    }
+    function applyManagedPaymentQR(img,legacyUrl,total,memo){
+      if(!img)return;
+      const section=img.closest('.qr-section');if(!section)return;
+      const subtitle=section.querySelector('.qr-sub'),download=section.querySelector('.btn-download-qr');
+      const setMessage=x=>{if(subtitle)subtitle.textContent=x;};
+      const hide=msg=>{
+        mpRenderRecipient(section,null);img.onerror=null;img.onload=null;img.removeAttribute('src');img.style.display='none';if(download)download.disabled=true;
+        setMessage(msg);img.dataset.managedQrSource='';mpTitle(section,'Thanh toán dịch vụ');
+      };
+      if(managedPaymentState!=='ready'){
+        hide(managedPaymentState==='loading'?'Đang tải cấu hình thanh toán…':'Không tải được cấu hình QR. Vui lòng chưa chuyển khoản và tải lại trang.');
+        return;
+      }
+      let src=legacyUrl, fixed=false;
+      const config=managedPaymentQr;
+      if(config?.mode==='fixed'){
+        fixed=true;
+        src=config.fixedImage.split('/').map(encodeURIComponent).join('/');
+        // The image is fixed. The amount/memo remain the current order's values.
+        mpTitle(section,'Mã QR thanh toán cố định');
+        setMessage('QR cố định — kiểm tra người nhận, nhập đúng '+Number(total).toLocaleString('vi-VN')+'đ và lời nhắn bên dưới. Không sử dụng nếu QR có số tiền khác.');
+      }else{
+        mpTitle(section,'Quét mã VietQR');
+        setMessage('Mã QR tự động cập nhật số tiền và lời nhắn theo lựa chọn của bạn.');
+        if(config?.mode==='auto'){
+          const a=config.auto, params=new URLSearchParams({amount:String(total),addInfo:memo,accountName:a.accountName});
+          src='https://img.vietqr.io/image/'+encodeURIComponent(a.bankId)+'-'+encodeURIComponent(a.accountNo)+'-compact2.png?'+params.toString();
+        }
+      }
+      mpRenderRecipient(section,mpRecipient(config));
+      if(img.dataset.managedQrSource===src)return;
+      img.dataset.managedQrSource=src;img.style.display='';img.style.visibility='hidden';img.alt=fixed?'Mã QR thanh toán cố định':'Mã VietQR tự động';
+      if(download)download.disabled=true;
+      img.onload=()=>{if(img.dataset.managedQrSource===src){img.style.visibility='visible';if(download)download.disabled=false;}};
+      img.onerror=()=>{if(img.dataset.managedQrSource===src)hide('Không tải được ảnh QR. Vui lòng chưa chuyển khoản và tải lại trang.');};
+      img.src=src;
+    }
+    async function loadManagedPaymentQr(){
+      managedPaymentState='loading';mpApplyDonate(null,false,true);
+      try{
+        const res=await fetch('data/site.json',{cache:'no-store',signal:AbortSignal.timeout(15000)});
+        if(!res.ok)throw Error('Không đọc được cấu hình');
+        const data=await res.json();
+        if(!data||data.version!==1||Array.isArray(data))throw Error('Sai phiên bản cấu hình');
+        if(data.paymentQr!==undefined&&!mpConfigOK(data.paymentQr))throw Error('QR không hợp lệ');
+        managedPaymentQr=data.paymentQr||null;managedPaymentState='ready';mpApplyDonate(data.donateQr,true);
+      }catch{managedPaymentQr=null;managedPaymentState='error';mpApplyDonate(null,false);}
+      // Both QR areas share the same receiving configuration. Donate stays separate.
+      if(typeof updateQR==='function')updateQR();
+      if(typeof updateCiuQR==='function')updateCiuQR();
+    }
     const myBankConfig = {
       bankId: "TCB",
       accountNo: "19074758620012",
@@ -3305,20 +3422,8 @@ body.site-fixed-total-visible #mascot{bottom:calc(94px + env(safe-area-inset-bot
     };
 
     function copySTK(btn) {
-      const stkClean = "19074758620012";
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(stkClean);
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = stkClean;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-      }
-      const orig = btn.innerHTML;
-      btn.innerHTML = '<i class="fa-solid fa-check"></i> Đã chép!';
-      setTimeout(() => { btn.innerHTML = orig; }, 2000);
+      const number=document.getElementById('stkNumber')?.textContent.replace(/\s+/g,'')||'';
+      return mpCopyNumber(btn,number);
     }
 
     function downloadQRCode(imgId, filename) {
@@ -3948,7 +4053,7 @@ body.site-fixed-total-visible #mascot{bottom:calc(94px + env(safe-area-inset-bot
       const encodedAccName = encodeURIComponent(myBankConfig.accountName);
       const qrUrl = `https://img.vietqr.io/image/${myBankConfig.bankId}-${myBankConfig.accountNo}-compact2.png?amount=${total}&addInfo=${encodedMemo}&accountName=${encodedAccName}`;
       
-      autoQrImg.src = qrUrl;
+      applyManagedPaymentQR(autoQrImg,qrUrl,total,memo);
 
       syncVisualCardsState();
 
@@ -4126,7 +4231,7 @@ body.site-fixed-total-visible #mascot{bottom:calc(94px + env(safe-area-inset-bot
         const encodedAccName = encodeURIComponent(myBankConfig.accountName);
         const qrUrl = `https://img.vietqr.io/image/${myBankConfig.bankId}-${myBankConfig.accountNo}-compact2.png?amount=${total}&addInfo=${encodedMemo}&accountName=${encodedAccName}`;
         
-        document.getElementById('ciuAutoQrImg').src = qrUrl;
+        applyManagedPaymentQR(document.getElementById('ciuAutoQrImg'),qrUrl,total,memo);
       } else {
         qrSection.style.display = 'none';
       }
@@ -4386,8 +4491,9 @@ body.site-fixed-total-visible #mascot{bottom:calc(94px + env(safe-area-inset-bot
          notice='Số tiền: '+money(total)+'. Kiểm tra người nhận trước khi thanh toán.';
        }else notice='Cấu hình QR chưa hợp lệ.';
        msg.textContent=notice;
+       if(typeof mpRenderRecipient==="function")mpRenderRecipient(sec,src?mpRecipient(q):null);
        if(src===last)return;last=src;img.style.display='none';img.hidden=true;img.removeAttribute('src');
-       if(src){img.onload=()=>{if(last===src){img.hidden=false;img.style.display='block';}};img.onerror=()=>{if(last===src){img.hidden=true;img.style.display='none';msg.textContent='Không tải được QR. Vui lòng chưa chuyển khoản.';}};img.src=src;}
+       if(src){img.onload=()=>{if(last===src){img.hidden=false;img.style.display='block';}};img.onerror=()=>{if(last===src){img.hidden=true;img.style.display='none';msg.textContent='Không tải được QR. Vui lòng chưa chuyển khoản.';if(typeof mpRenderRecipient==="function")mpRenderRecipient(sec,null);}};img.src=src;}
      }
      qrRefresh=refresh;refresh();
    }
@@ -4408,5 +4514,7 @@ body.site-fixed-total-visible #mascot{bottom:calc(94px + env(safe-area-inset-bot
 })();
 
 </script>
+
+<script id="managed-payment-qr-init">if(typeof loadManagedPaymentQr==="function")loadManagedPaymentQr();</script>
 </body>
 </html>
