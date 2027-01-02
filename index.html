@@ -4516,5 +4516,135 @@ body.site-fixed-total-visible #mascot{bottom:calc(94px + env(safe-area-inset-bot
 </script>
 
 <script id="managed-payment-qr-init">if(typeof loadManagedPaymentQr==="function")loadManagedPaymentQr();</script>
+  <style>
+body:has(#viewProfile.active){background:radial-gradient(ellipse at 50% 13%,#501929,#160e18 59%,#0c0910);animation:none}
+#viewProfile .card-border-wrapper{padding:1px;background:#733047;box-shadow:0 24px 75px #0009}
+#viewProfile .card-border-wrapper::before,#viewProfile .donate-neon-wrapper::before,#viewProfile .player-border-glow::before{display:none}
+#viewProfile .profile-card{--pad:clamp(15px,5vw,26px);padding:0 var(--pad) 24px;background:linear-gradient(#170d18a8,#130b13cf 55%,#110b14e3),url('bg-profile.jpg') center/cover no-repeat,#180d17!important;overflow:hidden}
+#crNight{position:relative;margin:0 calc(-1 * var(--pad));isolation:isolate;background:#261329}
+#crNight canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+#crNight .crMark{position:absolute;top:19px;left:20px;letter-spacing:2.7px;font:700 12px monospace;letter-spacing:2.7px;color:#ffe0e7;text-shadow:0 2px 8px #000}
+#crNight button{cursor:pointer;border:0;color:#fff;background:none}
+#crNight .crShare{position:absolute;right:16px;top:13px;border:1px solid #ffdae84a;background:#180a1c80;border-radius:50%;width:40px;height:40px}
+#crNight .crCat{position:absolute;bottom:11%;left:52%;width:25%;height:37%;border-radius:30%}
+#crNight .crMeow{position:absolute;bottom:48%;left:61%;transform:translateX(-50%);background:#fff0e8;color:#50182e;padding:6px 13px;border-radius:12px;font-size:13px;font-weight:700;white-space:nowrap}
+#crNight .crMeow:after{content:'';position:absolute;left:48%;bottom:-10px;border:6px solid transparent;border-top-color:#fff0e8}
+#viewProfile .avatar-wrapper{width:clamp(78px,23vw,100px);height:auto;aspect-ratio:1;margin:-10% 0 16px 2px;z-index:2}
+#viewProfile .avatar-wrapper:before{inset:-2px;background:linear-gradient(135deg,#ffb4be,#e7275d);filter:none;animation:none}
+#viewProfile .channel-name{display:block;text-align:left;background:none;filter:none;animation:none;color:#fff5f6;-webkit-text-fill-color:currentColor;letter-spacing:-1.7px;font-weight:900;font-size:clamp(31px,9vw,42px);line-height:1.1}
+#viewProfile .channel-name span{color:#ff6489}
+#viewProfile .crHandle{color:#d1a8b8;text-align:left;font-size:14px;margin:6px 0 18px}
+#viewProfile .bio{display:none}
+#viewProfile .donate-neon-wrapper{padding:1px;background:linear-gradient(135deg,#a5415c,#572136 54%,#853147);box-shadow:0 8px 25px #0004}
+#viewProfile .donate-box{background:radial-gradient(ellipse at top,#421a2c,#20121e 78%);padding:17px 12px}
+#viewProfile .donate-title{color:#ffa0b3;text-shadow:none;font-size:19px}
+#viewProfile .donate-desc{color:#e4becd;font-size:13px;margin:5px 0 9px}
+#viewProfile .chibi-guard,#viewProfile .chibi-sitter{display:none}
+#viewProfile .qr-container-relative{margin:4px auto 0}
+#viewProfile .qr-box-donate{border:0;padding:10px;box-shadow:0 8px 25px #0004}
+#viewProfile #donateQrImg{width:clamp(145px,46vw,202px);border-radius:0;cursor:zoom-in}
+#viewProfile .bank-details{overflow-wrap:anywhere;font-size:14px}
+#viewProfile .stk-copy-box{flex-wrap:wrap;justify-content:center}
+#viewProfile .player-border-glow{padding:1px;background:#6f2c44;box-shadow:0 8px 25px #0004}
+#viewProfile .player-glass-body{background:linear-gradient(110deg,#361622,#21131e)}
+#viewProfile .social-links{gap:11px}
+#viewProfile .social-links:before{content:"✂  ──  ❀  ──  ✂";display:block;color:#d0728a;font-size:13px;margin:0 0 6px}
+#viewProfile .btn-link{justify-content:flex-start;min-height:54px;padding:14px 17px;gap:13px;background:#241621ec;color:#fff2f6;border:1px solid #623047;box-shadow:none;text-align:left;text-shadow:none}
+#viewProfile .btn-link i:first-child{font-size:20px;width:23px;text-align:center;color:#ff94ad}
+#viewProfile .btn-discord i:first-child{color:#aeb6ff}
+#viewProfile .btn-ciu-acc{background:linear-gradient(115deg,#df2450,#a11039);border-color:#ff6482}
+#viewProfile .btn-ciu-acc i:first-child{color:white}
+#viewProfile .btn-open-service{border-color:#ad4160;color:#ffa2b8;background:linear-gradient(115deg,#411829,#23111e)}
+#viewProfile .btn-link.wcs-button{border-color:var(--wcs-accent);color:var(--wcs-accent)}
+#viewProfile .btn-link:hover{filter:brightness(1.16);transform:translateY(-2px)}
+#viewProfile .btn-link .arrow-icon{margin-left:auto}
+body:has(#viewProfile.active) #mascot{width:clamp(56px,15vw,76px);height:auto;aspect-ratio:1}
+body:has(#viewProfile.active) #mascotBubble{white-space:normal;width:max-content;max-width:min(185px,62vw);overflow-wrap:anywhere;bottom:calc(100% + 4px);top:auto;text-align:center;line-height:1.4}
+#crZoom{margin:auto;border:1px solid #a3405d;background:#21111e;color:#ffe7eb;border-radius:20px;width:min(90vw,430px);padding:16px;text-align:center}
+#crZoom::backdrop{background:#07030bd9}
+#crZoom img{display:block;background:#fff;width:100%;max-height:70vh;object-fit:contain;padding:12px;border-radius:12px}
+#crZoom button{cursor:pointer;background:#ab2147;border:0;border-radius:10px;color:white;font:inherit;padding:10px 20px;width:100%;margin-top:12px}
+@media(max-width:560px){body:has(#viewProfile.active){padding:0}#viewProfile .card-border-wrapper,#viewProfile .profile-card{border-radius:0}#viewProfile .card-border-wrapper{padding:0}}
+</style>
+<script>
+(()=>{
+'use strict';
+const home=document.getElementById('viewProfile'),card=home?.querySelector('.profile-card');
+if(!card||document.getElementById('crNight'))return;
+const hero=document.createElement('header');hero.id='crNight';
+hero.innerHTML='<canvas width="240" height="140" role="img" aria-label="Mèo đen và cây kéo bên cành hoa dưới trăng đỏ"></canvas><div class="crMark">✂ CHISA / WUWA</div><button type="button" class="crShare" aria-label="Chia sẻ trang"><i class="fa-solid fa-arrow-up-from-bracket"></i></button><button type="button" class="crCat" aria-label="Vuốt mèo đen"></button><span class="crMeow" role="status" hidden></span>';
+card.prepend(hero);
+const heading=card.querySelector('.channel-name'),handle=document.createElement('div');
+handle.className='crHandle';handle.textContent=heading.textContent.trim();heading.innerHTML='Chisa <span>Chan.</span>';heading.after(handle);
+let count=0,hide;
+const bubble=hero.querySelector('.crMeow');
+hero.querySelector('.crCat').onclick=()=>{bubble.textContent=['Meo ~','Mrrr… ♡','Cá đâu rồi?','Zzz…'][count++%4];bubble.hidden=false;clearTimeout(hide);hide=setTimeout(()=>bubble.hidden=true,2100)};
+hero.querySelector('.crShare').onclick=async()=>{
+ try{if(navigator.share){await navigator.share({title:'Chisa Chan',url:location.href});return}
+ await navigator.clipboard.writeText(location.href);showToast('Đã sao chép liên kết','success')}
+ catch(e){if(e.name!=='AbortError')prompt('Liên kết trang',location.href)}
+};
+const qr=card.querySelector('#donateQrImg'),zoom=document.createElement('dialog');
+zoom.id='crZoom';zoom.setAttribute('aria-label','Mã QR Donate');zoom.innerHTML='<img alt="QR Donate phóng to"><button type="button">Đóng</button>';document.body.append(zoom);
+zoom.querySelector('button').onclick=()=>zoom.close();
+zoom.onclick=e=>{if(e.target===zoom)zoom.close()};
+if(qr){
+ qr.tabIndex=0;qr.setAttribute('role','button');qr.setAttribute('aria-label','Phóng to mã QR Donate');
+ qr.onclick=()=>{if(qr.complete&&qr.naturalWidth&&qr.getClientRects().length){zoom.querySelector('img').src=qr.currentSrc||qr.src;zoom.showModal()}};
+ qr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();qr.click()}};
+}
+const c=hero.querySelector('canvas').getContext('2d'),bg=document.createElement('canvas');bg.width=240;bg.height=140;
+const b=bg.getContext('2d');let seed=913;
+const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+function box(x,y,w,h,color){b.fillStyle=color;b.fillRect(Math.round(x),Math.round(y),w,h)}
+function circle(x,y,r,col){for(let i=-r;i<=r;i++){const k=Math.round(Math.sqrt(r*r-i*i));box(x-k,y+i,k*2+1,1,col)}}
+function line(x,y,X,Y,color,d=1){const n=Math.max(Math.abs(X-x),Math.abs(Y-y),1);for(let i=0;i<=n;i++)box(x+(X-x)*i/n,y+(Y-y)*i/n,d,d,color)}
+const sky=b.createLinearGradient(0,0,0,140);['#110e23','#391531','#942a47','#ff887b'].forEach((v,i)=>sky.addColorStop(i/3,v));box(0,0,240,140,sky);
+for(let i=0;i<144;i++){const x=rnd()*240,y=rnd()*85;box(x,y,1,1,'#ffd6e4aa');if(i%19===0){box(x-1,y,3,1,'#fff2eb');box(x,y-1,1,3,'#fff2eb')}}
+for(const [r,v] of [[38,'#ff304611'],[32,'#ff405921'],[26,'#ff5264'],[24,'#ff9093']])circle(151,46,r,v);
+circle(144,40,5,'#fa787f');circle(160,54,3,'#f5747b');circle(144,61,3,'#ff7a81');
+for(let i=0;i<13;i++){let x=rnd()*218,y=29+rnd()*52;for(let j=0;j<4;j++)box(x+rnd()*15,y+rnd()*4,Math.round(6+rnd()*23),1,'#fba2c333')}
+for(let j=0;j<3;j++)for(let x=0;x<240;x++){const y=89+j*13+Math.sin(x*.063+j)*10+Math.cos(x*.12+j)*5+rnd()*3;box(x,y,1,140,['#71203c','#49182f','#2a1127'][j])}
+const ink='#150e20';
+function branch(x,y,u,v,d){line(x,y,u,v,ink,d);for(let i=0;i<35;i++){const k=rnd();box(x+(u-x)*k+rnd()*14-7,y+(v-y)*k+rnd()*10-5,2+Math.floor(rnd()*3),2,['#8f1738','#c82c51','#fe7393','#ffc0c6'][i%4])}}
+line(-4,111,17,62,ink,9);line(16,69,39,47,ink,6);branch(20,61,86,37,3);branch(37,49,55,29,2);branch(56,49,99,55,2);branch(12,82,48,71,3);branch(1,40,19,61,4);
+for(let i=0;i<2;i++)for(let x=0;x<240;x++)box(x,83+13*Math.sin(x*.029+i)+i*5,1,1,i?'#ff5676':'#b81141');
+box(110,115,130,25,ink);box(108,114,132,2,'#8d314e');for(let x=114;x<240;x+=22)box(x,99,2,15,ink);box(110,98,130,2,ink);
+for(let s of [-1,1]){line(205+s*8,108,205-s*12,77,'#28101e',3);line(206,96,206-s*12,77,'#ffced4',2);circle(206+s*8,107,6,'#ff5074');circle(206+s*8,107,4,ink)}
+circle(206,96,2,'#ffc090');
+const petals=Array.from({length:29},()=>[rnd()*240,rnd()*140,rnd()*7]);
+function render(t){
+ c.drawImage(bg,0,0);
+ function p(x,y,w,h,col='#0b0812'){c.fillStyle=col;c.fillRect(150+Math.round(x),114+Math.round(y),w,h)}
+ for(let j=0;j<23;j++)p(7+j,-3+Math.sin(j/5+t/620)*3-j*j/90,4,3);
+ p(-9,-16,19,17);p(-7,-21,15,9);p(-11,-32,23,15);p(-9,-33,19,1);
+ for(let i=0;i<8;i++){p(-11,-39+i,i+1,1);p(11-i,-39+i,i+1,1)}
+ p(-11,-38,1,12,'#ce5675');p(-9,-18,19,2,'#e83851');p(-15,-17,7,2,'#ed354f');p(-20,-16+Math.sin(t/450),6,2,'#f14a5d');
+ for(let x of [-7,4]){p(x,-26,4,t%3900>3750?1:3,'#ffd477');p(x+2,-26,1,2)}
+ p(0,-22,1,1,'#ff9aa4');
+ for(let [x,y,s] of petals){const Y=(y+t*(.009+s*.0015))%140,X=(x+11*Math.sin(t/1800+s)+Y*.18+240)%240;c.fillStyle='#ff8fa7';c.fillRect(X|0,Y|0,2,1);c.fillStyle='#ce3f67';c.fillRect((X|0)+1,(Y|0)+1,1,1)}
+}
+let prev=-100,visible=true;
+const quiet=matchMedia('(prefers-reduced-motion: reduce)');
+if('IntersectionObserver' in window)new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(hero);
+render(0);
+const pet=document.getElementById('mascot'),msg=document.getElementById('mascotBubble');
+function avoid(){
+ if(!pet||!msg||!qr)return;
+ if(!home.classList.contains('active')){pet.style.translate='';msg.style.left='';return}
+ const q=qr.getBoundingClientRect(),w=pet.offsetWidth,h=pet.offsetHeight,x=pet.offsetLeft,y=pet.offsetTop;
+ let shift=0;
+ if(q.width&&x+w>q.left-7&&x<q.right+7&&y+h>q.top-7&&y-msg.offsetHeight-4<q.bottom+7){
+ const above=q.top-h-10,below=q.bottom+msg.offsetHeight+15;
+ shift=(above>=msg.offsetHeight+8&&(y<q.top+q.height/2||below+h>innerHeight)?above:below)-y;
+ }
+ pet.style.translate='0 '+Math.round(shift)+'px';
+ const half=msg.offsetWidth/2+6;
+ msg.style.left=Math.max(half-x,Math.min(innerWidth-half-x,w/2))+'px';
+}
+function tick(t){if(t-prev>33){prev=t;if(visible&&!quiet.matches)render(t);avoid()}requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+})();
+</script>
 </body>
 </html>
