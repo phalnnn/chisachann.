@@ -4646,5 +4646,51 @@ function tick(t){if(t-prev>33){prev=t;if(visible&&!quiet.matches)render(t);avoid
 requestAnimationFrame(tick);
 })();
 </script>
+  <style>
+#viewProfile .card-border-wrapper {
+    container-type: inline-size;
+}
+
+#viewProfile .profile-card {
+    background:
+        linear-gradient(
+            rgba(12, 6, 15, 0.30),
+            rgba(12, 6, 15, 0.48)
+        ),
+        url('bg-profile.jpg')
+        center 58.33cqw / 100% auto no-repeat,
+        #160d17 !important;
+}
+
+#viewProfile .donate-neon-wrapper {
+    background: rgba(255, 65, 105, 0.05) !important;
+    border: 1px solid rgba(255, 105, 145, 0.38);
+    box-shadow: 0 0 18px rgba(255, 40, 85, 0.10);
+}
+
+#viewProfile .donate-box {
+    background: rgba(15, 8, 18, 0.20) !important;
+    backdrop-filter: blur(2px) !important;
+    -webkit-backdrop-filter: blur(2px) !important;
+}
+
+#viewProfile .donate-title,
+#viewProfile .donate-desc,
+#viewProfile .bank-details,
+#viewProfile .channel-name,
+#viewProfile .crHandle {
+    text-shadow: 0 2px 6px #000,
+                 0 0 10px #000;
+}
+
+#viewProfile .qr-box-donate {
+    background: #ffffff !important;
+    opacity: 1 !important;
+}
+
+#viewProfile .stk-copy-box {
+    background: rgba(15, 8, 18, 0.35) !important;
+}
+</style>
 </body>
 </html>
