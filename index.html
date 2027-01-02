@@ -4692,5 +4692,74 @@ requestAnimationFrame(tick);
     background: rgba(15, 8, 18, 0.35) !important;
 }
 </style>
+  <style id="chisa-thread-bridge">
+/* Dán sau CSS Crimson gốc, ngay trước thẻ đóng body. */
+#viewProfile .card-border-wrapper{container-type:inline-size}
+#viewProfile .profile-card{
+  isolation:isolate;
+  background:#140c16!important;
+  --cr-start:49.1cqw;
+  --cr-shard-a:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22190%22%20height%3D%22330%22%20viewBox%3D%220%200%20190%20330%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%220.4%22%3E%3Cstop%20stop-color%3D%22%23ffe9ef%22%20stop-opacity%3D%22.65%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23f9bbd5%22%20stop-opacity%3D%22.34%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d9d6ff%22%20stop-opacity%3D%22.06%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23g)%22%20opacity%3D%22.23%22%20d%3D%22M41%20107L34%20151%2059%20139ZM0%2079L12%20100%2019%2078%200%2042ZM41%20107L86%2088%2074%20125ZM0%20200L16%20164%2034%20151%200%20237Z%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-linejoin%3D%22bevel%22%3E%3Cpath%20d%3D%22M0%2012L22%2061%2019%2078%2041%20107%2074%20125%2082%20144%20153%20174M0%20152L17%20133%2041%20107%2034%20151%2049%20178%2040%20237%2062%20302M41%20107L86%2088%20102%2064%20149%2045M41%20107L12%20100%200%2079M19%2078L4%2062M74%20125L95%20119%20129%20134M34%20151L16%20164%200%20200M49%20178L76%20199%2091%20237M86%2088L114%2089%20145%2076M17%20133L12%20100%2019%2078M34%20151L59%20139%2074%20125M59%20139L49%20178%22%20stroke%3D%22%231b0c1f%22%20stroke-width%3D%221.4%22%20opacity%3D%22.5%22%20transform%3D%22translate(1%201)%22%2F%3E%3Cpath%20d%3D%22M0%2012L22%2061%2019%2078%2041%20107%2074%20125%2082%20144%20153%20174M0%20152L17%20133%2041%20107%2034%20151%2049%20178%2040%20237%2062%20302M41%20107L86%2088%20102%2064%20149%2045M41%20107L12%20100%200%2079M19%2078L4%2062M74%20125L95%20119%20129%20134M34%20151L16%20164%200%20200M49%20178L76%20199%2091%20237M86%2088L114%2089%20145%2076M17%20133L12%20100%2019%2078M34%20151L59%20139%2074%20125M59%20139L49%20178%22%20stroke%3D%22url(%23g)%22%20stroke-width%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M17%20133L41%20107%2055%20114M41%20107L34%20151M19%2078L28%2090M82%20144L106%20154%22%20stroke%3D%22%23fff7f9%22%20stroke-width%3D%221%22%20opacity%3D%22.72%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --cr-shard-b:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22190%22%20height%3D%22330%22%20viewBox%3D%220%200%20190%20330%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%220.4%22%3E%3Cstop%20stop-color%3D%22%23ffe9ef%22%20stop-opacity%3D%22.65%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23f9bbd5%22%20stop-opacity%3D%22.34%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d9d6ff%22%20stop-opacity%3D%22.06%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23g)%22%20opacity%3D%22.23%22%20d%3D%22M58%20161L17%20187%2044%20202ZM31%20113L67%20128%2058%20161ZM0%2057L34%2095%2031%20113%200%20101ZM58%20161L82%20179%2098%20146Z%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-linejoin%3D%22bevel%22%3E%3Cpath%20d%3D%22M0%2057L34%2095%2031%20113%2058%20161%2044%20202%2049%20224%2011%20287M58%20161L0%20147M58%20161L98%20146%20116%20113%20163%2083M58%20161L82%20179%20126%20180%20171%20213M58%20161L17%20187%200%20187M31%20113L10%20123%200%20144M44%20202L79%20226%2091%20270%20113%20295M98%20146L131%20143M17%20187L44%20202M31%20113L67%20128%2098%20146M67%20128L58%20161M34%2095L49%2061%2044%207M82%20179L75%20195%2079%20226%22%20stroke%3D%22%231b0c1f%22%20stroke-width%3D%221.4%22%20opacity%3D%22.5%22%20transform%3D%22translate(1%201)%22%2F%3E%3Cpath%20d%3D%22M0%2057L34%2095%2031%20113%2058%20161%2044%20202%2049%20224%2011%20287M58%20161L0%20147M58%20161L98%20146%20116%20113%20163%2083M58%20161L82%20179%20126%20180%20171%20213M58%20161L17%20187%200%20187M31%20113L10%20123%200%20144M44%20202L79%20226%2091%20270%20113%20295M98%20146L131%20143M17%20187L44%20202M31%20113L67%20128%2098%20146M67%20128L58%20161M34%2095L49%2061%2044%207M82%20179L75%20195%2079%20226%22%20stroke%3D%22url(%23g)%22%20stroke-width%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M31%20113L58%20161%2044%20202M58%20161L78%20154M17%20187L34%20176M82%20179L103%20180%22%20stroke%3D%22%23fff7f9%22%20stroke-width%3D%221%22%20opacity%3D%22.72%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+#viewProfile .profile-card::before,
+#viewProfile .profile-card::after{
+  content:"";position:absolute;inset:var(--cr-start) 0 0;
+  height:auto;width:auto;pointer-events:none;
+}
+#viewProfile .profile-card::before{
+  z-index:-2;
+  background:
+    linear-gradient(to bottom,rgba(18,9,20,.10),rgba(17,9,18,.03) 14%,rgba(15,7,17,.28) 48%,rgba(14,7,15,.61)),
+    linear-gradient(105deg,rgba(15,6,17,.42),transparent 52%),
+    url("bg-profile.jpg") center top / cover no-repeat;
+}
+#viewProfile .profile-card::after{
+  z-index:-1;
+  background:var(--cr-shard-a) left 9% / 32% auto no-repeat,
+             var(--cr-shard-b) left 91% / 28% auto no-repeat;
+  animation:crystalLight 8s ease-in-out infinite alternate;
+}
+#viewProfile .profile-card > .donate-neon-wrapper{
+  background:rgba(30,12,25,.07)!important;border:1px solid #ffbdcd55;
+  box-shadow:0 8px 24px #10051129;overflow:visible;
+}
+#viewProfile .donate-box{
+  background:rgba(16,7,18,.22)!important;
+  -webkit-backdrop-filter:blur(1px)!important;backdrop-filter:blur(1px)!important;
+}
+#viewProfile .donate-box::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:var(--cr-shard-b) left 16% / 24% auto no-repeat,
+             var(--cr-shard-a) left 94% / 20% auto no-repeat;
+  transform:scaleX(-1);opacity:.66;z-index:-1;
+}
+#viewProfile .qr-box-donate{background:white!important;opacity:1!important}
+#viewProfile .channel-name,#viewProfile .crHandle,
+#viewProfile .donate-title,#viewProfile .donate-desc,#viewProfile .bank-details{
+  text-shadow:0 2px 5px #0a030a,0 0 14px #090309;
+}
+#viewProfile .stk-copy-box{background:#130a1894!important}
+#viewProfile #crNight{background:transparent;isolation:isolate}
+#viewProfile 
+#viewProfile #crNight{background:transparent;isolation:isolate;overflow:visible}
+#viewProfile #crNight canvas{
+ mask-image:none;-webkit-mask-image:none;
+ clip-path:polygon(0 0,100% 0,100% 87%,80% 92%,63% 91%,46% 96%,46% 92%,22% 97%,0 92%);
+}
+#viewProfile #crNight::after{
+ content:"";display:block;position:absolute;z-index:1;pointer-events:none;
+ inset:0 0 auto;width:100%;height:auto;aspect-ratio:240/170;
+ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20170%22%3E%0A%3Cdefs%3E%0A%3ClinearGradient%20id%3D%22thread%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%23ff97ac%22%2F%3E%3Cstop%20offset%3D%22.37%22%20stop-color%3D%22%23eb1647%22%2F%3E%3Cstop%20offset%3D%22.75%22%20stop-color%3D%22%23ff6480%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ac1d40%22%2F%3E%3C%2FlinearGradient%3E%0A%3Cpath%20id%3D%22line%22%20d%3D%22M214%20112%20C217%20124%20198%20131%20182%20132%20S132%20122%20103%20128%20S71%20146%2047%20140%20C39%20138%2038%20135%2033%20133%22%2F%3E%0A%3Cpath%20id%3D%22petal%22%20d%3D%22M0%200Q-1%20-2%201%20-3L2%20-2%203%20-2Q4%200%200%200%22%2F%3E%0A%3C%2Fdefs%3E%0A%3Cpath%20fill%3D%22%23150e20%22%20d%3D%22M110%20117H240V123L188%20131%20150%20130%20111%20137Z%22%2F%3E%0A%3Cpath%20fill%3D%22%23241025%22%20opacity%3D%22.78%22%20d%3D%22M0%20123L50%20134%20112%20126%20165%20133%20136%20133%2088%20140%2052%20136%200%20132Z%22%2F%3E%0A%3Cpath%20fill%3D%22%23311128%22%20d%3D%22M240%20120L201%20128%20165%20127%20127%20135%20192%20129%20240%20125Z%22%2F%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23ec7788%22%20stroke-opacity%3D%22.4%22%20stroke-width%3D%22.35%22%20d%3D%22M240%20124L187%20131%20148%20130%20111%20137M0%20132L52%20136%2088%20140%22%2F%3E%0A%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%0A%3Cuse%20href%3D%22%23line%22%20stroke%3D%22%23bd113d%22%20stroke-width%3D%223%22%20opacity%3D%22.14%22%2F%3E%0A%3Cuse%20href%3D%22%23line%22%20stroke%3D%22url(%23thread)%22%20stroke-width%3D%22.9%22%2F%3E%0A%3Cpath%20d%3D%22M213%20112C211%20137%20167%20139%20143%20131S94%20117%2074%20137Q65%20146%2046%20145%22%20stroke%3D%22%23ff789a%22%20stroke-width%3D%22.38%22%20opacity%3D%22.83%22%2F%3E%0A%3Cpath%20d%3D%22M192%20131Q183%20133%20173%20131M88%20133L81%20136%22%20stroke%3D%22%23ffd0c0%22%20stroke-width%3D%22.6%22%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20fill%3D%22%23ff839e%22%3E%3Cuse%20href%3D%22%23petal%22%20transform%3D%22translate(79%20128)%20rotate(35)%22%2F%3E%3Cuse%20href%3D%22%23petal%22%20transform%3D%22translate(112%20143)%20rotate(74)%20scale(.8)%22%2F%3E%3Cuse%20href%3D%22%23petal%22%20transform%3D%22translate(170%20139)%20rotate(-15)%20scale(.7)%22%2F%3E%3Cuse%20href%3D%22%23petal%22%20transform%3D%22translate(224%20134)%20rotate(55)%22%2F%3E%3Cuse%20href%3D%22%23petal%22%20transform%3D%22translate(66%20149)%20scale(.65)%22%2F%3E%3C%2Fg%3E%0A%3C%2Fsvg%3E") center top / 100% 100% no-repeat;
+}
+#viewProfile .profile-card:before{
+ mask-image:linear-gradient(transparent,#000 8cqw);
+ -webkit-mask-image:linear-gradient(transparent,#000 8cqw);
+}
+#viewProfile .avatar-wrapper{z-index:3}
+#viewProfile .avatar-wrapper:before{box-shadow:0 0 10px #ee305b44}
+@keyframes crystalLight{from{opacity:.55}to{opacity:.94}}
+@media(prefers-reduced-motion:reduce){#viewProfile .profile-card::after{animation:none;opacity:.75}}
+</style>
 </body>
 </html>
