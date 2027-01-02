@@ -4597,36 +4597,149 @@ const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
 function box(x,y,w,h,color){b.fillStyle=color;b.fillRect(Math.round(x),Math.round(y),w,h)}
 function circle(x,y,r,col){for(let i=-r;i<=r;i++){const k=Math.round(Math.sqrt(r*r-i*i));box(x-k,y+i,k*2+1,1,col)}}
 function line(x,y,X,Y,color,d=1){const n=Math.max(Math.abs(X-x),Math.abs(Y-y),1);for(let i=0;i<=n;i++)box(x+(X-x)*i/n,y+(Y-y)*i/n,d,d,color)}
-const sky=b.createLinearGradient(0,0,0,140);['#110e23','#391531','#942a47','#ff887b'].forEach((v,i)=>sky.addColorStop(i/3,v));box(0,0,240,140,sky);
+
+// Chisa • Ba khoảng trời | Giờ Việt Nam
+const vnClock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',hourCycle:'h23'});
+const vnPhase=()=>{const h=Number(vnClock.format(new Date()));return h>=6&&h<12?0:h>=12&&h<18?1:2};
+const quiet=matchMedia('(prefers-reduced-motion: reduce)');
+let phase=-1,petals=[],catAt=-9999,cutAt=-9999,visible=true,prev=-100;
+const style=document.createElement('style');
+style.textContent=`
+#crNight .crSnip{position:absolute;left:77%;top:51%;width:19%;height:33%;z-index:4;padding:0;touch-action:manipulation}
+#crNight .crCat{z-index:4;touch-action:manipulation}
+#crNight .crMeow{z-index:5;pointer-events:none}
+#crNight :is(.crSnip,.crCat):focus-visible{outline:2px dashed #ffe8bd;outline-offset:1px}
+#viewProfile #crNight.snipping::after,#viewProfile #crNight.snipping .ct-light{
+ -webkit-mask-image:radial-gradient(circle at 87.5% 72%,transparent var(--snip),black calc(var(--snip) + 1px));
+ mask-image:radial-gradient(circle at 87.5% 72%,transparent var(--snip),black calc(var(--snip) + 1px))}
+#mascot .vn-say{width:max-content;white-space:normal;overflow-wrap:anywhere;max-width:min(180px,65vw);text-align:center;line-height:1.4;box-sizing:border-box;top:auto;bottom:calc(100% + 5px)}
+#mascot:has(.vn-say.show) #mascotBubble{visibility:hidden}
+`;
+document.head.append(style);
+const scissors=document.createElement('button');
+scissors.type='button';scissors.className='crSnip';scissors.setAttribute('aria-label','Cắt sợi chỉ đỏ');scissors.title='Cắt sợi chỉ đỏ';hero.append(scissors);
+function skyAt(k){
+ phase=k;seed=913;
+ hero.querySelector('canvas').setAttribute('aria-label','Mèo đen và kéo bên cành hoa • '+['Ban mai','Nắng trưa và chiều','Trăng đêm'][k]);
+ const sky=b.createLinearGradient(0,0,0,140);
+ const tones=[['#466d99','#8ccddd','#ffe5bb','#ff9b9b'],['#744272','#ed7878','#ffb664','#ffcf9e'],['#110e23','#391531','#942a47','#ff887b']];
+ tones[k].forEach((v,i)=>sky.addColorStop(i/3,v));box(0,0,240,140,sky);
+ if(k===2){
 for(let i=0;i<144;i++){const x=rnd()*240,y=rnd()*85;box(x,y,1,1,'#ffd6e4aa');if(i%19===0){box(x-1,y,3,1,'#fff2eb');box(x,y-1,1,3,'#fff2eb')}}
 for(const [r,v] of [[38,'#ff304611'],[32,'#ff405921'],[26,'#ff5264'],[24,'#ff9093']])circle(151,46,r,v);
 circle(144,40,5,'#fa787f');circle(160,54,3,'#f5747b');circle(144,61,3,'#ff7a81');
+
+ }else{
+  const sy=k?55:38, sx=k?162:145;
+  for(const [r,v] of [[39,'#fff1ad20'],[31,'#fff1ad44'],[24,'#ffe6a6'],[22,k?'#fff2c5':'#fffce6']])circle(sx,sy,r,v);
+  for(const [x,y] of [[-9,21],[108,60],[168,32],[204,50],[64,16]]){
+    for(let j=0;j<5;j++) box(x+j*7,y-Math.round(Math.sin(j*.79)*5),13,3+Math.round(Math.sin(j*.79)*5),k?'#ffdfa877':'#fff5ec99');
+    box(x-9,y+4,40,1,'#fff5ecbb');
+  }
+  for(const [x,y] of [[108,31],[117,27],[192,43]]){
+    line(x-3,y-1,x,y+1,'#57233f');line(x,y+1,x+3,y-2,'#57233f');
+  }
+ }
 for(let i=0;i<13;i++){let x=rnd()*218,y=29+rnd()*52;for(let j=0;j<4;j++)box(x+rnd()*15,y+rnd()*4,Math.round(6+rnd()*23),1,'#fba2c333')}
-for(let j=0;j<3;j++)for(let x=0;x<240;x++){const y=89+j*13+Math.sin(x*.063+j)*10+Math.cos(x*.12+j)*5+rnd()*3;box(x,y,1,140,['#71203c','#49182f','#2a1127'][j])}
+for(let j=0;j<3;j++)for(let x=0;x<240;x++){const y=89+j*13+Math.sin(x*.063+j)*10+Math.cos(x*.12+j)*5+rnd()*3;box(x,y,1,140,[['#957b92','#624968','#37213f'],['#b04d5c','#762948','#411834'],['#71203c','#49182f','#2a1127']][k][j])}
 const ink='#150e20';
 function branch(x,y,u,v,d){line(x,y,u,v,ink,d);for(let i=0;i<35;i++){const k=rnd();box(x+(u-x)*k+rnd()*14-7,y+(v-y)*k+rnd()*10-5,2+Math.floor(rnd()*3),2,['#8f1738','#c82c51','#fe7393','#ffc0c6'][i%4])}}
 line(-4,111,17,62,ink,9);line(16,69,39,47,ink,6);branch(20,61,86,37,3);branch(37,49,55,29,2);branch(56,49,99,55,2);branch(12,82,48,71,3);branch(1,40,19,61,4);
 for(let i=0;i<2;i++)for(let x=0;x<240;x++)box(x,83+13*Math.sin(x*.029+i)+i*5,1,1,i?'#ff5676':'#b81141');
 box(110,115,130,25,ink);box(108,114,132,2,'#8d314e');for(let x=114;x<240;x+=22)box(x,99,2,15,ink);box(110,98,130,2,ink);
-for(let s of [-1,1]){line(205+s*8,108,205-s*12,77,'#28101e',3);line(206,96,206-s*12,77,'#ffced4',2);circle(206+s*8,107,6,'#ff5074');circle(206+s*8,107,4,ink)}
-circle(206,96,2,'#ffc090');
-const petals=Array.from({length:29},()=>[rnd()*240,rnd()*140,rnd()*7]);
-function render(t){
+petals=Array.from({length:29},()=>[rnd()*240,rnd()*140,rnd()*7]);
+
+}
+function render(now){
+ const t=quiet.matches?0:now,age=now-catAt,happy=age>=0&&age<1250;
+ const u=now-cutAt,cut=u>=0&&u<1750;
  c.drawImage(bg,0,0);
+ const close=cut?Math.min(1,u/180,Math.max(0,(570-u)/220)):0;
+ const blade=12-Math.round(11*close),grip=8-Math.round(3*close);
+ function px(x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h)}
+ function wire(x,y,X,Y,col,d){const n=Math.max(1,Math.abs(Y-y),Math.abs(X-x));for(let j=0;j<=n;j++)px(x+(X-x)*j/n,y+(Y-y)*j/n,d,d,col)}
+ for(const sign of [-1,1]){
+   wire(205+sign*grip,108,205-sign*blade,77,'#28101e',3);
+   wire(206,96,206-sign*blade,77,'#ffded7',2);
+   for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++)if(i*i+j*j<=40&&i*i+j*j>=18)px(206+sign*grip+i,107+j,1,1,'#ff5074');
+ }
+ px(205,95,3,3,'#ffc090');
+ if(cut&&u>=165){
+   const gap=Math.min(1,(u-165)/210,(1750-u)/600);
+   hero.classList.add('snipping');hero.style.setProperty('--snip',(gap*hero.clientWidth*.051)+'px');
+   if(u<740&&!quiet.matches)for(let i=0;i<8;i++){
+     const r=(u-165)/28,a=i*Math.PI/4;
+     px(210+Math.cos(a)*r,120+Math.sin(a)*r*.72,2,2,i%2?'#ff6889':'#fff1ab');
+   }
+ }else hero.classList.remove('snipping');
+ c.save();
+ if(happy&&!quiet.matches)c.translate(0,-Math.round(5*Math.sin(Math.PI*Math.min(1,age/400))));
  function p(x,y,w,h,col='#0b0812'){c.fillStyle=col;c.fillRect(150+Math.round(x),114+Math.round(y),w,h)}
- for(let j=0;j<23;j++)p(7+j,-3+Math.sin(j/5+t/620)*3-j*j/90,4,3);
+ for(let j=0;j<23;j++)p(7+j,-3+Math.sin(j/5+t/620+(happy&&!quiet.matches?age/90:0))*3-j*j/90,4,3);
  p(-9,-16,19,17);p(-7,-21,15,9);p(-11,-32,23,15);p(-9,-33,19,1);
  for(let i=0;i<8;i++){p(-11,-39+i,i+1,1);p(11-i,-39+i,i+1,1)}
  p(-11,-38,1,12,'#ce5675');p(-9,-18,19,2,'#e83851');p(-15,-17,7,2,'#ed354f');p(-20,-16+Math.sin(t/450),6,2,'#f14a5d');
- for(let x of [-7,4]){p(x,-26,4,t%3900>3750?1:3,'#ffd477');p(x+2,-26,1,2)}
- p(0,-22,1,1,'#ff9aa4');
+
+ for(let x of [-7,4]){
+   if(happy){p(x,-26,4,1,'#ffd477');p(x+1,-27,2,1,'#ffd477');p(x-1,-23,5,1,'#fc6382')}
+   else{p(x,-26,4,t%3900>3750?1:3,'#ffd477');p(x+2,-26,1,2)}
+ }
+ p(0,-22,1,1,'#ff9aa4');c.restore();
+ if(happy){
+   const y=78-(quiet.matches?0:Math.floor(age/80));
+   ['0110110','1111111','1111111','0111110','0011100','0001000'].forEach((row,j)=>[...row].forEach((bit,i)=>{if(bit==='1')px(166+i,y+j,1,1,'#ff5278')}));
+ }
  for(let [x,y,s] of petals){const Y=(y+t*(.009+s*.0015))%140,X=(x+11*Math.sin(t/1800+s)+Y*.18+240)%240;c.fillStyle='#ff8fa7';c.fillRect(X|0,Y|0,2,1);c.fillStyle='#ce3f67';c.fillRect((X|0)+1,(Y|0)+1,1,1)}
 }
-let prev=-100,visible=true;
-const quiet=matchMedia('(prefers-reduced-motion: reduce)');
+
+const pet=document.getElementById('mascot');
+const say=document.createElement('div');say.className='mascot-bubble vn-say';say.setAttribute('role','status');pet?.append(say);
+let until=0;
+function speak(text){
+ if(!pet||isPaused||isDragging)return;
+ say.textContent=text;say.classList.add('show');until=performance.now()+2900;
+}
+function dialogue(t){
+ if(!say.classList.contains('show'))return;
+ if(t>=until||isPaused||isDragging){say.classList.remove('show');return}
+ const r=pet.getBoundingClientRect(),half=say.offsetWidth/2+5;
+ say.style.left=Math.max(half-r.left,Math.min(innerWidth-half-r.left,r.width/2))+'px';
+ const below=r.top<say.offsetHeight+10;
+ say.style.top=below?'105%':'auto';say.style.bottom=below?'auto':'105%';
+}
+function greet(){speak(['Chào buổi sáng, hôm nay bạn đi đâu nè?','Nhớ uống nước nha ♡','Tối rồi, ngắm trăng cùng mình nhé!'][phase])}
+hero.querySelector('.crCat').onclick=()=>{
+ catAt=performance.now();bubble.textContent=['Meo meo ♡','Gừ gừ ~','Thêm cái nữa!','Miu thích bạn!'][count++%4];
+ bubble.hidden=false;clearTimeout(hide);hide=setTimeout(()=>bubble.hidden=true,1700);
+ speak(['Mèo vừa chào bạn đấy!','Bé thích được gãi tai đó ♡'][(count-1)%2]);
+};
+scissors.onclick=()=>{
+ const now=performance.now();if(now-cutAt<1750)return;
+ cutAt=now;speak('Cắt rồi… chỉ đỏ lại nối nè!');
+};
+let lastMap=-9000;
+document.addEventListener('change',e=>{
+ if(e.target.matches?.('#viewService .map-cb:checked')&&performance.now()-lastMap>6500){
+  lastMap=performance.now();speak('Mình đã ghi lại lựa chọn của bạn ♡');
+ }
+});
+const service=document.getElementById('viewService');
+if(service)new MutationObserver(()=>{if(service.classList.contains('active'))speak('Bạn có thể chọn map bằng ảnh nha!')}).observe(service,{attributes:true,attributeFilter:['class']});
+function syncVN(){
+ const next=vnPhase();if(next===phase)return;
+ skyAt(next);render(performance.now());
+}
+syncVN();setInterval(syncVN,15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncVN()});
+setTimeout(()=>{if(home.classList.contains('active')&&!count&&cutAt<0)greet()},3800);
 if('IntersectionObserver' in window)new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(hero);
-render(0);
-function tick(t){if(t-prev>33){prev=t;if(visible&&!quiet.matches)render(t);}requestAnimationFrame(tick)}
+function tick(t){
+ if(t-prev>32){
+   prev=t;dialogue(t);
+   if(visible&&(!quiet.matches||t-catAt<1350||t-cutAt<1900||hero.classList.contains('snipping')))render(t);
+ }
+ requestAnimationFrame(tick);
+}
 requestAnimationFrame(tick);
 })();
 </script>
