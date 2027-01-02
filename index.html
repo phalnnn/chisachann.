@@ -4896,5 +4896,156 @@ home.addEventListener('click',e=>{
   pointer-events:none;z-index:1
 }
 </style>
+  <script>
+(() => {
+  const pet=document.getElementById('mascot'), bubble=document.getElementById('mascotBubble');
+  if(!pet || !bubble || pet.dataset.motionV2 || typeof animateMascot!=='function'
+     || typeof onDragStart!=='function' || typeof onDragMove!=='function'
+     || typeof onDragEnd!=='function' || typeof triggerStandstill!=='function') return;
+  pet.dataset.motionV2='1';
+  // Dừng vòng lặp cũ. Lớp CSS bên dưới vô hiệu hóa dịch chuyển của avoid().
+  animateMascot=()=>{};
+  for(const name of ['mousedown','touchstart']) pet.removeEventListener(name,onDragStart);
+  for(const name of ['mousemove','touchmove']) window.removeEventListener(name,onDragMove);
+  for(const name of ['mouseup','touchend']) window.removeEventListener(name,onDragEnd);
+  const css=document.createElement('style');
+  css.textContent=`
+  #mascot[data-motion-v2]{
+    position:fixed!important;inset:0 auto auto 0!important;translate:none!important;
+    transform:translate3d(var(--pet-x),var(--pet-y),0)!important;
+    transition:opacity .15s linear!important;will-change:transform;
+    touch-action:none;-webkit-touch-callout:none
+  }
+  #mascot[data-motion-v2].qr-overlap{visibility:hidden;pointer-events:none}
+  #mascot[data-motion-v2] #mascotBubble{
+    left:var(--say-x,50%)!important;top:auto!important;bottom:calc(100% + 5px)!important;
+    width:max-content;max-width:min(185px,62vw);white-space:normal;overflow-wrap:anywhere;
+    text-align:center;box-sizing:border-box;pointer-events:none
+  }
+  #mascot[data-motion-v2] #mascotBubble.say-hidden{visibility:hidden}
+  `;
+  document.head.append(css);
+  const qr=document.getElementById('donateQrImg'), face=pet.querySelector('#mascotImgWrap');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
+  let x,y,goal=null,drag=null,last=0,rest=0,scrollUntil=0,velocity=0,dir=0,side=1;
+  let W,H,w,h,L,R,T,B,q,dirty=true;
+  function refresh(){
+    W=document.documentElement.clientWidth; H=window.innerHeight;
+    w=pet.offsetWidth; h=pet.offsetHeight;
+    L=5; R=Math.max(L,W-w-5); T=Math.min(64,H*.16);
+    B=Math.max(T,H-h-(document.body.classList.contains('site-fixed-total-visible')?104:26));
+    const rect=qr?.getBoundingClientRect();
+    q=rect && rect.width && rect.height && rect.bottom>0 && rect.top<H ? rect:null;
+    if(x==null){x=R;y=clamp(H*.32,T,B)}
+    x=clamp(x,L,R);y=clamp(y,T,B);
+    if(goal){goal.x=clamp(goal.x,L,R);goal.y=clamp(goal.y,T,B)}
+    dirty=false;
+  }
+  const invalidate=()=>{dirty=true};
+  function scrolling(){dirty=true;scrollUntil=performance.now()+200}
+  window.addEventListener('scroll',scrolling,{passive:true,capture:true});
+  window.addEventListener('resize',invalidate);
+  window.visualViewport?.addEventListener('resize',invalidate);
+  document.addEventListener('visibilitychange',()=>{last=0;dirty=true});
+  if(window.ResizeObserver){
+    const ro=new ResizeObserver(invalidate);
+    for(const el of [pet,qr,document.body]) if(el) ro.observe(el);
+  }
+  const hit=(a,b,c,d,p=6)=>q && a<q.right+p && c>q.left-p && b<q.bottom+p && d>q.top-p;
+  function edge(){
+    // Nếu lề quá hẹp, đi trên hoặc dưới mã QR.
+    let a=side===1?R:L,b=clamp(y,T,B);
+    if(hit(a,b,a+w,b+h)){
+      const choices=[q.top-h-10,q.bottom+10].filter(v=>v>=T&&v<=B);
+      if(choices.length) b=choices.sort((u,v)=>Math.abs(u-y)-Math.abs(v-y))[0];
+      else if(!hit(L,b,L+w,b+h)) a=L;
+      else if(!hit(R,b,R+w,b+h)) a=R;
+    }
+    return {x:a,y:b};
+  }
+  function choose(){
+    const other=side===1?L:R;
+    if(!reduce.matches && Math.random()<.36 && !hit(L,y-8,R+w,y+h+8)){
+      side*=-1;
+      return {x:other,y};
+    }
+    const a=side===1?R:L;
+    for(let i=0;i<12;i++){
+      const b=T+Math.random()*(B-T);
+      if(Math.abs(b-y)>Math.min(85,(B-T)*.3) &&
+          !hit(Math.min(x,a),Math.min(y,b),Math.max(x,a)+w,Math.max(y,b)+h)) return {x:a,y:b};
+    }
+    return edge();
+  }
+  function paint(){
+    const bw=bubble.offsetWidth,bh=bubble.offsetHeight;
+    const bx=clamp(x+w/2-bw/2,6,W-bw-6),by=y-bh-5;
+    pet.style.setProperty('--pet-x',x.toFixed(2)+'px');
+    pet.style.setProperty('--pet-y',y.toFixed(2)+'px');
+    bubble.style.setProperty('--say-x',(bx+bw/2-x)+'px');
+    bubble.classList.toggle('say-hidden',by<4 || !!hit(bx,by,bx+bw,y-5,3));
+    pet.classList.toggle('qr-overlap',!drag && !!hit(x,y,x+w,y+h,1));
+  }
+  let check=0;
+  function frame(t){
+    const dt=last?clamp((t-last)/1000,0,.05):0; last=t;
+    if(dirty || t>=check){refresh();check=t+160}
+    if(!drag){
+      const blocked=hit(x,y,x+w,y+h);
+      if(blocked || (goal && hit(Math.min(x,goal.x),Math.min(y,goal.y),
+           Math.max(x,goal.x)+w,Math.max(y,goal.y)+h))){
+        side=x+w/2<W/2?-1:1;
+        goal=edge();
+      }
+      if(!blocked && (isPaused || reduce.matches || t<rest || t<scrollUntil)){
+        velocity=0;
+      }else{
+        if(!goal) goal=choose();
+        const dx=goal.x-x,dy=goal.y-y,d=Math.hypot(dx,dy);
+        if(d<.5){
+          goal=null;velocity=0;rest=t+500+Math.random()*800;
+        }else{
+          const max=blocked?190:(W<600?52:72);
+          velocity=Math.min(max,velocity+dt*190,Math.sqrt(380*d));
+          const step=Math.min(d,velocity*dt);
+          x+=dx*step/d;y+=dy*step/d;
+          const next=Math.abs(dx)>.01?Math.sign(dx):side===1?-1:1;
+          if(next!==dir && face){dir=next;face.style.transform='scaleX('+dir+')'}
+          if(step && !blocked && !reduce.matches && typeof createRedTrail==='function')
+            createRedTrail(x+w/2-40,y+h/2-45);
+        }
+      }
+    }
+    paint();requestAnimationFrame(frame);
+  }
+  pet.addEventListener('pointerdown',e=>{
+    if(drag || !e.isPrimary || e.button!==0) return;
+    e.preventDefault();pet.setPointerCapture(e.pointerId);
+    drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,x,y,moved:false};
+    clearTimeout(pauseTimer);isPaused=true;velocity=0;goal=null;
+    bubble.classList.remove('show');
+  });
+  pet.addEventListener('pointermove',e=>{
+    if(!drag || drag.id!==e.pointerId) return;
+    const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+    if(!drag.moved && Math.hypot(dx,dy)<6) return;
+    drag.moved=true;
+    const a=clamp(drag.x+dx,L,R),b=clamp(drag.y+dy,T,B);
+    if(!hit(a,b,a+w,b+h)){x=a;y=b}
+    else if(!hit(x,b,x+w,b+h)) y=b;
+    else if(!hit(a,y,a+w,y+h)) x=a;
+  });
+  function release(e){
+    if(!drag || drag.id!==e.pointerId) return;
+    const tap=!drag.moved && e.type==='pointerup';
+    drag=null;isPaused=false;side=x+w/2<W/2?-1:1;
+    rest=performance.now()+1400;goal=edge();
+    if(tap) triggerStandstill();
+  }
+  for(const event of ['pointerup','pointercancel','lostpointercapture']) pet.addEventListener(event,release);
+  refresh();paint();requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
